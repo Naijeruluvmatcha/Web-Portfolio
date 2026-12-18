@@ -169,7 +169,7 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
   h += '</dl><div class="row">';
   (s.actions || []).forEach(function (a) { h += '<a class="btn' + (a.ghost ? ' ghost' : '') + '" href="' + a.href + '" target="_blank" rel="noopener">' + esc(a.t) + '</a>'; });
   $('cc').innerHTML = h + '</div><p class="cc-foot">\u00A9 ' + new Date().getFullYear() + ' Nigel Kok Jia Wei<span id="ccvis"></span></p>';
-  try { fetch('https://dj1nlgjgp2.execute-api.us-east-1.amazonaws.com/count').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (typeof d.count === 'number') $('ccvis').textContent = ' \u00B7 ' + d.count.toLocaleString() + ' visitors'; }).catch(function () {}); } catch (e) {}
+  try { var nkNew = true; try { nkNew = !localStorage.getItem('nk-visited'); localStorage.setItem('nk-visited', '1'); } catch (e2) {} fetch('https://dj1nlgjgp2.execute-api.us-east-1.amazonaws.com/count' + (nkNew ? '?add=1' : '')).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { if (typeof d.count === 'number') $('ccvis').textContent = ' \u00B7 ' + d.count.toLocaleString() + ' visitors'; }).catch(function () {}); } catch (e) {}
 })();
 (function fillHero(){
   var s = STEPS[0], parts = s.title.split(' ');

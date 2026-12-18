@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Nigel Kok — Portfolio",
+  title: "Nigel Kok | Cloud Engineering Portfolio",
   description:
     "Cloud Engineering undergraduate building resilient, automated infrastructure. Based in Kuala Lumpur.",
 };

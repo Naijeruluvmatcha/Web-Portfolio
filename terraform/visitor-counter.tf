@@ -36,7 +36,7 @@ resource "aws_iam_role_policy" "visitor_counter_dynamodb" {
     Version = "2012-10-17"
     Statement = [{
       Effect   = "Allow"
-      Action   = ["dynamodb:UpdateItem"]
+      Action   = ["dynamodb:UpdateItem", "dynamodb:GetItem"]
       Resource = aws_dynamodb_table.visitor_count.arn
     }]
   })
@@ -51,7 +51,7 @@ resource "aws_lambda_function" "visitor_counter" {
   function_name    = "portfolio-visitor-counter"
   role             = aws_iam_role.visitor_counter_lambda.arn
   handler          = "index.handler"
-  runtime          = "nodejs20.x"
+  runtime          = "nodejs22.x"
   filename         = data.archive_file.visitor_counter_zip.output_path
   source_code_hash = data.archive_file.visitor_counter_zip.output_base64sha256
 
@@ -89,6 +89,12 @@ resource "aws_apigatewayv2_stage" "visitor_counter" {
   api_id      = aws_apigatewayv2_api.visitor_counter.id
   name        = "$default"
   auto_deploy = true
+
+  # Speed limit, so nobody can call the counter millions of times and run up a bill.
+  default_route_settings {
+    throttling_burst_limit = 10
+    throttling_rate_limit  = 5
+  }
 }
 
 resource "aws_lambda_permission" "api_gateway" {

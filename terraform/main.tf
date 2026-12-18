@@ -38,7 +38,9 @@ resource "aws_cloudfront_origin_access_control" "site" {
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
   default_root_object = "index.html"
-  price_class         = "PriceClass_100"
+  is_ipv6_enabled     = true
+  # 200 adds Asia (incl. Singapore, close to Malaysia). Still inside the always-free 1 TB a month.
+  price_class         = "PriceClass_200"
 
   origin {
     domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
@@ -51,6 +53,10 @@ resource "aws_cloudfront_distribution" "site" {
     cached_methods          = ["GET", "HEAD"]
     target_origin_id       = "s3-origin"
     viewer_protocol_policy = "redirect-to-https"
+    compress               = true
+
+    # AWS's ready-made safety headers: HSTS, nosniff, frame and referrer rules.
+    response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security.id
 
     forwarded_values {
       query_string = false
@@ -66,6 +72,14 @@ resource "aws_cloudfront_distribution" "site" {
     response_page_path = "/404.html"
   }
 
+  # The bucket is private, so S3 answers "403 forbidden" for a file that does not exist.
+  # Show the normal 404 page for that too, instead of S3's raw XML error.
+  custom_error_response {
+    error_code         = 403
+    response_code      = 404
+    response_page_path = "/404.html"
+  }
+
   restrictions {
     geo_restriction {
       restriction_type = "none"
@@ -75,6 +89,10 @@ resource "aws_cloudfront_distribution" "site" {
   viewer_certificate {
     cloudfront_default_certificate = true
   }
+}
+
+data "aws_cloudfront_response_headers_policy" "security" {
+  name = "Managed-SecurityHeadersPolicy"
 }
 
 data "aws_iam_policy_document" "s3_policy" {
