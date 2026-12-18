@@ -192,6 +192,7 @@ html.adm-on body > *:not(#cms){display:none!important}
 #admAdd{display:grid;gap:6px;margin-top:8px}
 .adm-type{display:grid!important;text-align:left;gap:2px} .adm-type b{font:600 14px var(--sans)} .adm-type span{font:13px var(--sans);color:#5F6470}
 .adm-tools{margin-top:24px;padding-top:16px;border-top:1px solid #E0D6C2}
+.adm-gh code{font-size:12px} .adm-gh input{margin-top:4px}
 .adm-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .adm-link{background:none!important;border:0!important;padding:8px 0!important;color:#B8321F!important;text-decoration:underline;text-underline-offset:3px}
 .adm-link.arm{font-weight:700}

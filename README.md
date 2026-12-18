@@ -14,7 +14,7 @@ You slide the doors open, the clouds part, and you walk under a torii gate while
 
 I wanted a portfolio that people actually remember. A plain dark template does not do that.
 
-It also has a small CMS (content editor) built in. I can add, edit, reorder and delete rooms, projects and certificates without touching code. There is no backend for it. Edits save in my browser, I export them as `content/content.json`, commit that file, and the site rebuilds. How it works is in [`docs/PAGODA.md`](./docs/PAGODA.md).
+It also has a small CMS (content editor) built in. I can add, edit, reorder and delete rooms, projects and certificates without touching code. There is no server for it. When I press Save, the editor commits `content/content.json` to this repo through the GitHub API, using a token that only lives in my own browser. GitHub Actions then rebuilds and deploys, so the change is live everywhere in about 3 minutes. How it works is in [`docs/PAGODA.md`](./docs/PAGODA.md).
 
 ## How it runs on AWS
 

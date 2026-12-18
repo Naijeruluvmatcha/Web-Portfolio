@@ -93,7 +93,7 @@ function cmsValid(st){
   var pub = window.NK_CONTENT, pubT = 0;
   try {
     if (pub && cmsValid(pub.steps)) {
-      pubT = +pub.t || 0; Object.keys(pub.images || {}).forEach(function (k) { IMG_SRC[k] = pub.images[k]; });
+      pubT = +pub.t || 0; CMS_IMAGES = {}; Object.keys(pub.images || {}).forEach(function (k) { IMG_SRC[k] = pub.images[k]; CMS_IMAGES[k] = pub.images[k]; }); /* the editor keeps these pictures too */
       STEPS = pub.steps; DEFAULT_STEPS = JSON.parse(JSON.stringify(pub.steps));
     }
   } catch (e) {}
@@ -1541,6 +1541,7 @@ function cmsBuild(){
     '<div class="adm-main">' +
       '<nav class="adm-side" aria-label="Rooms"><h2>Your rooms</h2><p class="adm-sub">In the order visitors walk through them. Click one to edit it.</p><ol id="admList"></ol>' +
         '<button type="button" class="adm-add" data-act="addopen">+ Add a room</button><div id="admAdd"></div>' +
+        '<div class="adm-tools adm-gh" id="admGh"></div>' +
         '<div class="adm-tools"><h2>Backup</h2><p class="adm-sub">Export makes a <code>content.json</code> file for your real website, or a backup.</p>' +
         '<div class="adm-row"><button type="button" data-act="export">Export</button><button type="button" data-act="copy">Copy as text</button><label class="adm-file">Import<input type="file" accept="application/json,.json" data-act="import"></label></div>' +
         '<button type="button" class="adm-link" data-act="reset">Reset everything to the original</button></div></nav>' +
@@ -1558,7 +1559,7 @@ function cmsOpen(i){
   cms.el.hidden = false; document.documentElement.classList.add('adm-on'); window.scrollTo(0, 0);
   try { engine.stopRenderLoop(); } catch (er) {} /* the 3D site sleeps while you edit */
   var hn = $('cmsHint'); if (hn) hn.hidden = true;
-  cmsRender(); cmsDirty(cms.dirty);
+  cmsRender(); cmsDirty(cms.dirty); ghRender();
 }
 function cmsView(){
   if (cms.dirty) { cmsMsg('You have unsaved changes. Press Save changes to keep them, or Cancel changes to throw them away.', true); cms.el.classList.remove('adm-nudge'); void cms.el.offsetWidth; cms.el.classList.add('adm-nudge'); return; }
@@ -1705,7 +1706,12 @@ function cmsClick(e){
   var b = e.target.closest('[data-act]'); if (!b || b.tagName === 'INPUT') return;
   var act = b.getAttribute('data-act'), d = cms.draft, i = cms.sel, s = d[i], key = b.getAttribute('data-k'), r = +b.getAttribute('data-r');
   if (act === 'view') return cmsView();
-  if (act === 'save') { if (cmsSaveNow()) cmsMsg('Saved. Press View site to see it on the pagoda.'); return; }
+  if (act === 'save') { if (cms.publishing) return; if (cmsSaveNow()) { if (ghToken()) ghPublish(); else cmsMsg('Saved in this browser. Connect GitHub (left side) to publish it for everyone.'); } return; }
+  if (act === 'ghconnect') { cms.ghForm = true; ghRender(); var ti = $('admGhTok'); if (ti) ti.focus(); return; }
+  if (act === 'ghcancel') { cms.ghForm = false; ghRender(); return; }
+  if (act === 'ghsave') return ghConnect();
+  if (act === 'ghoff') { try { localStorage.removeItem(GH.key); } catch (er) {} ghRender(); cmsMsg('Disconnected. Saves now stay in this browser only.'); return; }
+  if (act === 'ghpublish') { if (cms.dirty) { cmsMsg('Save or cancel your changes first.', true); return; } if (!cms.publishing) ghPublish(); return; }
   if (act === 'cancel') return cmsCancel();
   if (act === 'pick') { cms.sel = +b.getAttribute('data-i'); cms.delAsk = false; cmsRender(); var f = $('admForm'); if (f && window.innerWidth < 900) f.scrollIntoView({ block:'start' }); return; }
   if (act === 'addopen') { cms.addOpen = !cms.addOpen; cmsRenderList(); return; }
@@ -1733,9 +1739,21 @@ function cmsPayload(){
   Object.keys(cms.imgs).forEach(function (k) { if (used[k]) imgs[k] = cms.imgs[k]; });
   return { v:1, t:Date.now(), steps:d, images:imgs };
 }
+/* Published pictures are files like /pagoda/img/c-x.jpg. A content.json must carry every picture inside it, so read those files back in. */
+function cmsInline(images){
+  var out = {}, keys = Object.keys(images || {});
+  return Promise.all(keys.map(function (k) {
+    var v = images[k]; if (/^data:/.test(v)) { out[k] = v; return null; }
+    return fetch(v, { cache:'no-store' }).then(function (r) { if (!r.ok) throw new Error('missing picture ' + v); return r.blob(); })
+      .then(function (bl) { return new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { out[k] = fr.result; res(); }; fr.onerror = rej; fr.readAsDataURL(bl); }); });
+  })).then(function () { return out; });
+}
 function cmsExport(asText){
   if (cms.dirty) { cmsMsg('Save or cancel your changes first, so the file matches what you saved.', true); return; }
-  var p = cmsPayload(), txt = JSON.stringify({ version:1, exported:new Date().toISOString(), steps:p.steps, images:p.images }, null, 1);
+  var p = cmsPayload();
+  cmsInline(p.images).then(function (imgs) { cmsExportFile(asText, JSON.stringify({ version:1, t:p.t, exported:new Date().toISOString(), steps:p.steps, images:imgs }, null, 1)); }, function () { cmsMsg('A picture could not be read. Nothing was exported, so nothing gets lost. Try again.', true); });
+}
+function cmsExportFile(asText, txt){
   if (asText) {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { cmsMsg('Copied. Paste it into content/content.json in your project.'); }, function () { cmsMsg('This browser blocked copying here. Use Export instead.', true); });
     else cmsMsg('This browser blocked copying here. Use Export instead.', true);
@@ -1747,6 +1765,62 @@ function cmsExport(asText){
   }
   try { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type:'application/json' })); a.download = 'content.json'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); cmsMsg('content.json is downloading.'); }
   catch (er) { cmsMsg('Download was blocked here. Use Copy as text.', true); }
+}
+/* ---------- Publish: Save changes also sends content/content.json to GitHub. GitHub Actions then rebuilds and deploys the site. ---------- */
+var GH = { repo:'Naijeruluvmatcha/Web-Portfolio', branch:'master', path:'content/content.json', key:'nk-gh-token', api:'https://api.github.com' };
+function ghToken(){ try { return localStorage.getItem(GH.key) || ''; } catch (er) { return ''; } }
+function ghRender(){
+  var box = $('admGh'); if (!box) return; var tok = ghToken();
+  if (tok) box.innerHTML = '<h2>Publish</h2><p class="adm-sub">Connected to GitHub. <b>Save changes</b> now publishes for everyone. It is live about 3 minutes later.</p>' +
+    '<div class="adm-row"><button type="button" data-act="ghpublish">Publish now</button><button type="button" class="adm-link" data-act="ghoff">Disconnect</button></div>';
+  else if (cms.ghForm) box.innerHTML = '<h2>Publish</h2><p class="adm-sub">Paste a GitHub token that can only write to the <code>Web-Portfolio</code> repo (Contents: read and write). It stays in this browser only.</p>' +
+    '<input type="password" id="admGhTok" autocomplete="off" spellcheck="false" placeholder="github_pat_..." aria-label="GitHub token">' +
+    '<div class="adm-row" style="margin-top:6px"><button type="button" data-act="ghsave">Connect</button><button type="button" class="adm-link" data-act="ghcancel">Cancel</button></div>';
+  else box.innerHTML = '<h2>Publish</h2><p class="adm-sub">Not connected. Your saves stay in this browser until you publish.</p><div class="adm-row"><button type="button" data-act="ghconnect">Connect GitHub</button></div>';
+}
+function ghCall(method, path, body, tok){
+  return fetch(GH.api + path, { method:method, headers:{ 'Authorization':'Bearer ' + tok, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28', 'Content-Type':'application/json' }, body:body ? JSON.stringify(body) : undefined, cache:'no-store' })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j && j.message || ('GitHub said ' + r.status)); e.status = r.status; throw e; } return j; }); });
+}
+function ghWhy(er){
+  var s = er && er.status;
+  if (s === 401) return 'GitHub did not accept the token. It may be wrong or expired. Disconnect and connect a new one.';
+  if (s === 403 || s === 404) return 'The token cannot write to ' + GH.repo + '. Give it Contents: read and write for that repo.';
+  if (!s) return 'Could not reach GitHub. Check your internet and press Publish now.';
+  return 'GitHub said: ' + (er.message || s) + '. Press Publish now to try again.';
+}
+function ghConnect(){
+  var ti = $('admGhTok'), tok = ti ? ti.value.trim() : ''; if (!tok) { cmsMsg('Paste the token first.', true); return; }
+  cmsState('Checking the token...');
+  ghCall('GET', '/repos/' + GH.repo, null, tok).then(function () {
+    try { localStorage.setItem(GH.key, tok); } catch (er) { cmsMsg('This browser would not store the token.', true); return; }
+    cms.ghForm = false; ghRender(); cmsDirty(cms.dirty); cmsMsg('Connected. Save changes now publishes for everyone.');
+  }, function (er) { cmsDirty(cms.dirty); cmsMsg(ghWhy(er), true); });
+}
+function ghPublish(){
+  var tok = ghToken(), raw = null; try { raw = localStorage.getItem(CMS_KEY); } catch (er) {}
+  if (!tok) return; if (!raw) { cmsMsg('Nothing saved yet to publish.', true); return; }
+  var saved = JSON.parse(raw), file = '';
+  var R = '/repos/' + GH.repo + '/git', tries = 0;
+  cms.publishing = true; cmsState('Publishing...'); var sb = cms.el.querySelector('[data-act=save]'); if (sb) sb.disabled = true;
+  function attempt(){
+    tries++; var base;
+    return ghCall('GET', R + '/ref/heads/' + GH.branch, null, tok)
+      .then(function (ref) { base = ref.object.sha; return ghCall('GET', R + '/commits/' + base, null, tok); })
+      .then(function (c) { return ghCall('POST', R + '/blobs', { content:file, encoding:'utf-8' }, tok).then(function (b) { return ghCall('POST', R + '/trees', { base_tree:c.tree.sha, tree:[{ path:GH.path, mode:'100644', type:'blob', sha:b.sha }] }, tok); }); })
+      .then(function (tree) { return ghCall('POST', R + '/commits', { message:'Update content from the editor', tree:tree.sha, parents:[base] }, tok); })
+      .then(function (cm) { return ghCall('PATCH', R + '/refs/heads/' + GH.branch, { sha:cm.sha }, tok); })
+      .catch(function (er) { if (er.status === 422 && tries < 2) return attempt(); throw er; }); /* someone pushed in between: try once more on top of it */
+  }
+  cmsInline(saved.images).then(function (imgs) {
+    file = JSON.stringify({ version:1, t:saved.t || Date.now(), exported:new Date().toISOString(), steps:saved.steps, images:imgs }, null, 1);
+    return attempt();
+  }).then(function () {
+    cms.publishing = false; cmsDirty(false); cmsState('Published. Live for everyone in about 3 minutes.');
+    cmsMsg('Published. GitHub is rebuilding your site. It is live everywhere in about 3 minutes.');
+  }, function (er) {
+    cms.publishing = false; cmsDirty(cms.dirty); cmsState('Saved here, not published', true); cmsMsg('Saved in this browser, but not published. ' + (/missing picture/.test(er && er.message) ? 'A picture could not be read, so nothing was sent. Press Publish now to try again.' : ghWhy(er)), true);
+  });
 }
 /* the secret ways in */
 window.addEventListener('keydown', function (e) {
