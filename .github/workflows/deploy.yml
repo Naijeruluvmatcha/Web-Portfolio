@@ -33,9 +33,13 @@ jobs:
       # Files in _next/static have a fingerprint in their name, so browsers can keep them for a year.
       - run: aws s3 sync out/_next/static s3://nigelkok-portfolio/_next/static --delete --cache-control "public, max-age=31536000, immutable"
 
-      # Everything else (the page, pagoda.js, content.js, pictures) keeps its name between deploys,
+      # The same goes for the packed scripts and the fonts.
+      - run: aws s3 sync out/pagoda/dist s3://nigelkok-portfolio/pagoda/dist --cache-control "public, max-age=31536000, immutable"
+      - run: aws s3 sync out/pagoda/font s3://nigelkok-portfolio/pagoda/font --cache-control "public, max-age=31536000, immutable"
+
+      # Everything else (the page, pictures) keeps its name between deploys,
       # so browsers must check for a new version every visit. CloudFront keeps its copy until the invalidation below.
-      - run: aws s3 cp out/ s3://nigelkok-portfolio --recursive --exclude "_next/static/*" --cache-control "public, max-age=0, s-maxage=31536000, must-revalidate"
+      - run: aws s3 cp out/ s3://nigelkok-portfolio --recursive --exclude "_next/static/*" --exclude "pagoda/dist/*" --exclude "pagoda/font/*" --cache-control "public, max-age=0, s-maxage=31536000, must-revalidate"
 
       # Remove files that no longer exist in the build.
       - run: aws s3 sync out/ s3://nigelkok-portfolio --delete --exclude "_next/static/*"

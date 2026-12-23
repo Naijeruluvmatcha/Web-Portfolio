@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "content": "node scripts/content-to-js.mjs",
-    "predev": "node scripts/content-to-js.mjs",
+    "predev": "node scripts/content-to-js.mjs && node scripts/build-pagoda.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/content-to-js.mjs",
+    "prebuild": "node scripts/content-to-js.mjs && node scripts/build-pagoda.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -17,9 +17,11 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@babylonjs/core": "7.54.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "0.28.2",
     "eslint": "^9",
     "eslint-config-next": "^16.5.3",
     "typescript": "^5"

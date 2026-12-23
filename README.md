@@ -48,8 +48,7 @@ The longer reasoning (why S3 and CloudFront instead of Vercel, why the bucket is
 ## What I built it with
 
 - **Next.js** (App Router, static export) and **TypeScript** for the site shell
-- **Babylon.js** for the 3D pagoda
-- **Anime.js** for the build and unbuild animations
+- **Babylon.js** for the 3D pagoda. Only the parts I use are packed in, which cuts the download from 1.5 MB to about 0.4 MB
 - Plain JavaScript for the scene and the CMS ([`public/pagoda/pagoda.js`](./public/pagoda/pagoda.js))
 - **AWS:** S3, CloudFront, API Gateway, Lambda, DynamoDB, CloudWatch, SNS
 - **Terraform** and **GitHub Actions**
@@ -63,16 +62,21 @@ npm run dev
 
 Then open http://localhost:3000.
 
-`npm run build` makes the static site in `out/`. Both commands first run `scripts/content-to-js.mjs`, which turns `content/content.json` (if there is one) into the content the site loads.
+`npm run build` makes the static site in `out/`. Both commands first run two small scripts. `scripts/content-to-js.mjs` turns `content/content.json` (if there is one) into the content the site loads. `scripts/build-pagoda.mjs` packs the 3D scripts into small files. After editing `pagoda.js`, `gfx.js` or anything in `engine/`, stop `npm run dev` and start it again.
+
+## How it loads fast
+
+The finished HTML already holds the start page: my name, the photo and the clouds. A phone needs about 75 KB before all of that is on screen. The 3D downloads and prepares behind the clouds, then takes over with the same picture. A button in the corner switches between sunset and a night with a crescent moon, and the choice is remembered. The scene also picks a quality level from the visitor's graphics chip and lowers it if frames take too long.
 
 ## Project structure
 
 ```
 app/                    layout, home page, 404, robots.txt, sitemap
-components/Pagoda.tsx   puts the pagoda on the page and loads its scripts
+components/Pagoda.tsx   writes the start page into the HTML and starts the 3D
+engine/                 the parts of Babylon.js in use, and the instant start page
 public/pagoda/          the 3D scene, the CMS and the built-in pictures
 content/                content.json exported from the CMS (optional)
-scripts/                turns content.json into public/pagoda/content.js
+scripts/                turns content.json into page content, packs the 3D scripts
 terraform/              all the AWS infrastructure, plus the Lambda code
 .github/workflows/      CI (lint and build) and the deploy to AWS
 docs/                   how the pagoda and CMS work, screenshots

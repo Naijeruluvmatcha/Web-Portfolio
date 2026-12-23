@@ -1,3 +1,7 @@
+/* Fonts live on this site, so the first paint never waits for another server. All three are free (SIL Open Font License). */
+@font-face{font-family:"Kode Mono";src:url("/pagoda/font/kode-mono.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Noto Serif JP";src:url("/pagoda/font/noto-serif-jp.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+96F2,U+5854,U+7E01}
+@font-face{font-family:"Noto Sans SC";src:url("/pagoda/font/noto-sans-sc.woff2") format("woff2");font-weight:300;font-display:swap;unicode-range:U+4E00-9FFF}
 /* Pagoda styles (moved from the single-file version) */
 
 :root{
@@ -53,6 +57,7 @@ nav.top button:hover{color:var(--ink)}
 .hud .tr i{position:absolute;left:0;top:0;bottom:0;background:var(--sage);width:0}
 #actions{position:fixed;z-index:6;left:0;top:0;width:max-content;transform:translate(-50%,0);display:flex;justify-content:center;pointer-events:none}
 @media (max-width:700px){#actions .ag{gap:8px}#actions .btn{padding:9px 12px;font-size:11px;letter-spacing:.05em}}
+html:not(.opened) #actions{visibility:hidden!important}
 #actions .ag{display:none;gap:10px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
 #actions .ag.on{display:flex}
 .hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;font:500 11px var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;transition:opacity .4s;pointer-events:none}
@@ -77,16 +82,19 @@ html.opened .unlock{opacity:0;pointer-events:none;transform:translateX(-50%) tra
 html.swipe,html.swipe body{touch-action:none;overscroll-behavior:none}
 html:not(.opened) .dots,html:not(.opened) .hud{opacity:0;pointer-events:none}
 .dots,.hud{transition:opacity .6s}
-#veil{position:fixed;inset:0;z-index:2;background:#9BDAD4;pointer-events:none;transition:opacity .9s}
+#veil{position:fixed;inset:0;z-index:2;background:#9BDAD4;pointer-events:none;overflow:hidden;transition:opacity .35s}
+#veil canvas{position:absolute;left:-6%;top:-2%;width:70%;height:104%}#veil canvas.r{left:36%}
+#veil img{position:absolute;left:50%;top:13.4%;height:80.4%;transform:translateX(-50%)}html.nk-tall #veil img{top:13.6%;height:53.6%}
+html.nk-wait .ul-knob{animation:nudge 1s infinite}
 #veil.gone{opacity:0}html.nogl #veil{display:none}
 .hint{display:none!important}
 .hrow{position:fixed;z-index:5;left:50%;bottom:calc(108px + env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;white-space:nowrap}
 .hero .hrow{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .hrow .pill{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);padding:8px 14px;border-radius:99px}
 .hrow .pill i{font-style:normal}
-.hero > *{opacity:0;transform:translateY(24px);filter:blur(10px)}
-html[data-ready] .hero > *{animation:heroIn .9s cubic-bezier(.2,.8,.2,1) forwards}
-html[data-ready] .hero > :nth-child(2){animation-delay:.18s}html[data-ready] .hero > :nth-child(3){animation-delay:.32s}html[data-ready] .hero > :nth-child(4){animation-delay:.46s}html[data-ready] .hero > :nth-child(5){animation-delay:.6s}
+.hero > *{transform:translateY(8px)}
+html[data-ready] .hero > *{animation:heroIn .35s cubic-bezier(.2,.8,.2,1) forwards}
+html[data-ready] .hero > :nth-child(n+3){animation-delay:.05s}
 @keyframes heroIn{to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion: reduce){.hero > *{opacity:1;transform:none;filter:none;animation:none!important}}
 .rt{display:flex;align-items:center;gap:10px}
@@ -99,7 +107,7 @@ html[data-ready] .hero > :nth-child(2){animation-delay:.18s}html[data-ready] .he
 .hero .tags{display:none!important}
 .hero .tags li{font:500 12px var(--mono);border:1px solid var(--line);background:var(--card);padding:6px 10px;border-radius:4px}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-html.nogl .hero{display:none}
+html.nogl .hero,html.nogl .unlock{display:none}
 /* Readable content for screen readers, search engines and browsers without WebGL */
 .sr{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
 html.nogl .sr{position:static;width:auto;height:auto;overflow:visible;max-width:760px;margin:0 auto;padding:96px var(--pad) 80px}
@@ -114,6 +122,10 @@ html.nogl #c,html.nogl .dots,html.nogl .hud,html.nogl #actions,html.nogl .hint,h
 @media (prefers-reduced-motion: reduce){ .btn{transition:none} }
 
 /* ---- ukiyo-e x10 layer ---- */
+html.gfx .scn,html.gfx #sky{display:none}
+/* frosted glass over a moving picture is redrawn every frame, which small graphics chips feel: use plain see-through panels instead */
+html.gfx .brand,html.gfx nav.top,html.gfx .hero .hn,html.gfx .hero p{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.gfx .hero .hn,html.gfx .hero p{background:color-mix(in srgb,var(--card) 80%,transparent)}
 .scn{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .scn .drift{animation:kdrift 38s ease-in-out infinite alternate}
 .scn .drift.b{animation-duration:52s;animation-direction:alternate-reverse}
@@ -124,6 +136,10 @@ html.nogl #c,html.nogl .dots,html.nogl .hud,html.nogl #actions,html.nogl .hint,h
 header::before{content:"";position:absolute;inset:0 0 -22px 0;z-index:-1;pointer-events:none;opacity:calc(1 - var(--ngt,0) * .85);background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 88%,transparent) 55%,transparent)}
 .hud{text-shadow:0 0 8px var(--bg),0 0 3px var(--bg)}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+/* a soft darkening toward the edges while inside a room, like a film frame. A still layer, so it costs nothing per frame */
+#vig{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .9s;background:radial-gradient(ellipse 78% 82% at 50% 50%,transparent 58%,rgba(24,10,2,.5) 100%)}html.inroom #vig{opacity:1}@media (max-aspect-ratio:1/1){#vig{display:none}}
+/* night on the start page: the clouds darken too */
+#dusk{position:fixed;inset:0;z-index:2;background:#0d1436;opacity:calc(var(--ngt,0) * .58);pointer-events:none;transition:opacity .6s}html.opened #dusk{opacity:0}html.nogl #dusk{display:none}
 .ctl{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:8px}
 .ctl button{min-width:44px;height:44px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:2px;cursor:pointer}
 .ctl button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
@@ -286,3 +302,5 @@ label.adm-drop.adm-badge{width:110px;height:110px}
 @media (max-width:760px){.adm-tile-top{flex-direction:column}.adm-badge,label.adm-drop.adm-badge,.adm-badge img{width:96px;height:96px}}
 
 .cc-foot{margin:14px 0 0;font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* short laptop windows: keep the two buttons clear of the slider */
+@media (min-width:761px) and (max-height:720px){.hero{top:50%}.hero .hn{font-size:clamp(34px,min(6.4vw,10vh),96px)}.hero p{margin:12px 0 12px;padding:6px 16px;line-height:1.45}}

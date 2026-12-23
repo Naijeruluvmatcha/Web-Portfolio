@@ -3,7 +3,7 @@
 'use strict';
 /* ---------- content: one source for the 3D panels and the readable page ---------- */
 var IMG_SRC = {
-  avatar:'/pagoda/img/avatar.jpg', cutf:'/pagoda/img/cutf.png', cutb:'/pagoda/img/cutb.png', pes1:'/pagoda/img/pes1.jpg', pes2:'/pagoda/img/pes2.jpg', pes3:'/pagoda/img/pes3.jpg', pes4:'/pagoda/img/pes4.jpg',
+  avatar:'/pagoda/img/avatar.jpg', cutf:'/pagoda/img/cutf.webp', cutb:'/pagoda/img/cutb.webp', pes1:'/pagoda/img/pes1.jpg', pes2:'/pagoda/img/pes2.jpg', pes3:'/pagoda/img/pes3.jpg', pes4:'/pagoda/img/pes4.jpg',
   ict1:'/pagoda/img/ict1.jpg', ict2:'/pagoda/img/ict2.jpg', ict3:'/pagoda/img/ict3.jpg', ict4:'/pagoda/img/ict4.jpg', bppp:'/pagoda/img/bppp.jpg',
   badge:'/pagoda/img/badge.png', my1:'/pagoda/img/my1.jpg', my2:'/pagoda/img/my2.jpg', my3:'/pagoda/img/my3.jpg', chutes:'/pagoda/img/chutes.jpg',
   app1:'/pagoda/img/app1.jpg', app2:'/pagoda/img/app2.jpg', app3:'/pagoda/img/app3.jpg'
@@ -146,14 +146,14 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
   STEPS.forEach(function (s, i) {
     h += '<section id="sec' + i + '" aria-label="' + esc(s.short) + '"><div class="k">' + esc(s.kicker) + '</div>' +
       '<h' + (i === 0 ? 1 : 2) + '>' + esc(s.title) + '</h' + (i === 0 ? 1 : 2) + '>';
-    if (s.photo) h += '<img alt="Portrait of Nigel Kok" src="' + IMG_SRC[s.photo] + '" width="180" height="180">';
+    if (s.photo) h += '<img alt="Portrait of Nigel Kok" loading="lazy" src="' + IMG_SRC[s.photo] + '" width="180" height="180">';
     if (s.body) h += '<p>' + esc(s.body) + '</p>';
     if (s.stats) h += '<ul>' + s.stats.map(function (x) { return '<li><b>' + x[0] + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul>';
     if (s.tags) h += '<p>' + s.tags.map(esc).join(', ') + '</p>';
     if (s.case) h += '<ul>' + s.case.map(function (x) { return '<li><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul>';
-    if (s.frames && s.frames.length) h += '<img alt="' + esc(s.alt || s.title) + '" src="' + IMG_SRC[s.frames[0]] + '">';
+    if (s.frames && s.frames.length) h += '<img alt="' + esc(s.alt || s.title) + '" loading="lazy" src="' + IMG_SRC[s.frames[0]] + '">';
     if (s.groups) h += s.groups.map(function (g) { return '<h3>' + esc(g[0]) + '</h3><p>' + g[1].map(esc).join(', ') + '</p>'; }).join('') + '<p>' + esc(s.also) + '</p>';
-    if (s.wall) h += s.wall.map(function (t) { return '<h3>' + esc(t.n) + '</h3><p>' + esc([t.by, t.yr].filter(Boolean).join(' · ')) + '</p>' + (t.img ? '<img alt="' + esc(t.n) + ' badge" src="' + IMG_SRC[t.img] + '" width="120">' : '') + (t.href ? '<p><a href="' + t.href + '" rel="noopener">Verify ' + esc(t.n) + '</a></p>' : ''); }).join('');
+    if (s.wall) h += s.wall.map(function (t) { return '<h3>' + esc(t.n) + '</h3><p>' + esc([t.by, t.yr].filter(Boolean).join(' · ')) + '</p>' + (t.img ? '<img alt="' + esc(t.n) + ' badge" loading="lazy" src="' + IMG_SRC[t.img] + '" width="120">' : '') + (t.href ? '<p><a href="' + t.href + '" rel="noopener">Verify ' + esc(t.n) + '</a></p>' : ''); }).join('');
     if (s.facts) h += '<ul>' + s.facts.map(function (x) { return '<li><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul>';
     if (s.links) h += '<ul>' + s.links.map(function (x) { return '<li><a href="' + x[2] + '" rel="noopener">' + esc(x[0]) + '</a></li>'; }).join('') + '</ul>';
     if (Array.isArray(s.actions)) s.actions.forEach(function (a) { if (a.href) h += '<p><a href="' + a.href + '" rel="noopener">' + esc(a.t) + '</a></p>'; });
@@ -163,7 +163,7 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
 })();
 
 (function fillContact(){
-  var s = STEPS[N - 1], h = '<span class="seal" aria-hidden="true">\u7E01</span><div class="top"><div><p class="k">' + esc(s.kicker) + '</p><h2>' + esc(s.title) + '</h2></div><img class="pf" src="' + IMG_SRC.avatar + '" alt="Portrait of Nigel Kok" width="132" height="132"></div><p>' + esc(s.body) + '</p><dl>';
+  var s = STEPS[N - 1], h = '<span class="seal" aria-hidden="true">\u7E01</span><div class="top"><div><p class="k">' + esc(s.kicker) + '</p><h2>' + esc(s.title) + '</h2></div><img class="pf" loading="lazy" src="' + IMG_SRC.avatar + '" alt="Portrait of Nigel Kok" width="132" height="132"></div><p>' + esc(s.body) + '</p><dl>';
   (s.facts || []).forEach(function (f) { h += '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; });
   (s.links || []).forEach(function (l) { h += '<dt>' + esc(l[0]) + '</dt><dd><a href="' + l[2] + '" target="_blank" rel="noopener">' + esc(l[1]) + '</a></dd>'; });
   h += '</dl><div class="row">';
@@ -206,8 +206,12 @@ var cam = new BAB.FreeCamera('cam', new BAB.Vector3(0, CAMY, -CAMZ - DOLLY), sce
 cam.setTarget(new BAB.Vector3(0, 0, 0)); cam.fov = FOV; cam.minZ = 0.08; cam.maxZ = 60;
 var hemi = new BAB.HemisphericLight('h', new BAB.Vector3(0.2, 1, -0.4), scene); hemi.intensity = 0.55; hemi.groundColor = new BAB.Color3(0.52,0.45,0.38);
 var sun = new BAB.DirectionalLight('d', new BAB.Vector3(-0.5, -0.6, 0.8), scene); sun.intensity = 0.95;
+/* the graphics system (gfx.js): null on old devices, and then the simpler scene below is drawn instead */
+var GFX = window.NKGFX ? NKGFX.create({ BAB:BAB, engine:engine, scene:scene, cam:cam, hemi:hemi, sun:sun, IPC:IPC, reduce:reduce }) : null;
+if (GFX) document.documentElement.classList.add('gfx');
 
 function mat(name, hex, spec, power){
+  var gm = GFX && GFX.mat(name, hex); if (gm) return gm;
   var m = new BAB.StandardMaterial(name, scene);
   m.diffuseColor = c3(hex); m.specularColor = new BAB.Color3(spec, spec, spec); m.specularPower = power || 48;
   return m;
@@ -230,7 +234,10 @@ var spin = new BAB.TransformNode('spin', scene); spin.parent = drum;
 var pag = new BAB.TransformNode('pag', scene); pag.parent = spin; pag.position.y = 0.15;
 var PAGY = 0.15, GLOWM = [];
 function shade(hex, k){ var c = c3(hex); function f(v){ return Math.round(Math.max(0, Math.min(1, v * k)) * 255); } return 'rgb(' + f(c.r) + ',' + f(c.g) + ',' + f(c.b) + ')'; }
-function dtex(name, w, h){ return new BAB.DynamicTexture(name, { width:w, height:h }, scene, true); }
+/* painted surfaces that should react to light: real paper with GFX, a flat picture without */
+function paper(name, tex, k, glow, kind){ return GFX ? GFX.paper(name, tex, glow, kind) : emat(name, tex, k); }
+/* sharper textures at an angle cost little on a strong card and a lot on a small one */
+function dtex(name, w, h){ if (GFX && /^(proofT|prays|pmist|pwater|ptat|pback)$/.test(name)) { var t0 = new BAB.DynamicTexture(name, { width:4, height:4 }, scene, false); t0.update(); return t0; } /* pictures only the simple scene needs */ var dx = new BAB.DynamicTexture(name, { width:w, height:h }, scene, true); if (GFX && GFX.q() < 3) dx.anisotropicFilteringLevel = 2; return dx; }
 function emat(name, tex, k){
   var m = new BAB.StandardMaterial(name, scene); m.disableLighting = true; m.diffuseColor = new BAB.Color3(0,0,0); m.specularColor = new BAB.Color3(0,0,0);
   if (tex) { m.emissiveColor = new BAB.Color3(0, 0, 0); m.emissiveTexture = tex; tex.level = k; } else m.emissiveColor = new BAB.Color3(k, k, k); m.backFaceCulling = false; return m;
@@ -241,24 +248,24 @@ var TIER_DOORS = (function (R) { /* share the rooms over the 4 lower floors (bot
   while (left-- > 0) { var best = -1, br = 9; for (var t = 0; t < 4; t++) { if (cnt[t] >= caps[t]) continue; var r = cnt[t] / caps[t]; if (r < br - 1e-9) { br = r; best = t; } } if (best < 0) break; cnt[best]++; }
   var out = [[], [], [], [], [0]], id = 1; for (var t2 = 3; t2 >= 0; t2--) for (var q = 0; q < cnt[t2]; q++) out[t2].push(id++); return out;
 })(N - 1);
-var leafTex = [], backMats = [], bkTex = [], sideTex = [];
-var tiers = [], doors = [], lanterns = [], sunRays, sunCore, mist = [], platRoot, finRoot;
+var frontRail = [], leafTex = [], backMats = [], bkTex = [], sideTex = [];
+var DECO = [], tiers = [], doors = [], lanterns = [], sunRays, sunCore, mist = [], platRoot, finRoot;
 var roofTex = dtex('proofT', 256, 256), tatTex = dtex('ptat', 512, 256), latTex = dtex('plat', 256, 256), backTex = dtex('pback', 512, 384);
 var raysTex = dtex('prays', 1024, 1024), mistTex = dtex('pmist', 1024, 128); raysTex.hasAlpha = true; mistTex.hasAlpha = true;
 var MR = {
   wood: mat('pwood', T.rod, 0, 20), lacq: mat('placq', T.core, 0, 60), gold: mat('pgold', T.sand, 0.25, 30), stone: mat('pstone', T.disc, 0, 20),
-  roof: mat('proof', '#ffffff', 0, 50), tat: emat('ptatm', tatTex, 0.86), lat: emat('platm', latTex, 0.92), ceil: emat('pceil', null, 1), side: emat('pside', null, 1),
+  roof: mat('proof', '#ffffff', 0, 50), tat: paper('ptatm', tatTex, 0.86, 0.05, 'tatami'), lat: paper('platm', latTex, 0.92, 0.3), ceil: paper('pceil', null, 1, 0.02, 'wood'), side: emat('pside', null, 1),
   green: mat('pgreen', '#5A6E4C', 0, 20), white: mat('pwhite', '#D9CFBC', 0.08, 30),
   lant: mat('plant', T.core, 0.2, 20), flame: emat('pflame', null, 1)
 };
-MR.roof.diffuseTexture = roofTex; MR.white.emissiveColor = new BAB.Color3(0.2, 0.19, 0.17); MR.green.emissiveColor = new BAB.Color3(0.05, 0.08, 0.05); MR.gold.emissiveColor = c3(T.sand).scale(0.3); MR.lant.emissiveColor = c3(T.core).scale(1.1);
+if (GFX) { MR.roof.diffuseColor = c3('#46546B'); GFX.stoneM = MR.stone; } else { MR.roof.diffuseTexture = roofTex; MR.white.emissiveColor = new BAB.Color3(0.2, 0.19, 0.17); MR.green.emissiveColor = new BAB.Color3(0.05, 0.08, 0.05); MR.gold.emissiveColor = c3(T.sand).scale(0.3); MR.lant.emissiveColor = c3(T.core).scale(1.1); }
 function Bx(L, w, h, d, x, y, z){ var b = BAB.MeshBuilder.CreateBox('b', { width:w, height:h, depth:d }, scene); b.position.set(x, y, z); L.push(b); return b; }
 function Cy(L, dia, h, x, y, z, ts){ var c = BAB.MeshBuilder.CreateCylinder('c', { diameter:dia, height:h, tessellation:ts || 14 }, scene); c.position.set(x, y, z); L.push(c); return c; }
 function Sp(L, dia, x, y, z){ var s = BAB.MeshBuilder.CreateSphere('s', { diameter:dia, segments:8 }, scene); s.position.set(x, y, z); L.push(s); return s; }
 function Pl(L, w, h, x, y, z, rx, ry){ var p = BAB.MeshBuilder.CreatePlane('p', { width:w, height:h, sideOrientation:BAB.Mesh.DOUBLESIDE }, scene); p.position.set(x, y, z); p.rotation.set(rx || 0, ry || 0, 0); L.push(p); return p; }
 var INK = new BAB.Color3(0.08, 0.06, 0.12);
 function inkIt(r, w){ /* outlines removed for a calmer, less cartoony finish */ }
-function fuse(L, m, parent, glow, flat){ if (!L.length) return null; var r = L.length > 1 ? BAB.Mesh.MergeMeshes(L, true) : L[0]; r.material = m; r.parent = parent; r.isPickable = false; if (glow) GLOWM.push(r); if (!flat) inkIt(r); return r; }
+function fuse(L, m, parent, glow, flat){ if (!L.length) return null; var solid = GFX && /^(pwood|placq|pgold|pstone|pgreen|pwhite)$/.test(m.name); if (solid) L.forEach(GFX.fitUV); var r = L.length > 1 ? BAB.Mesh.MergeMeshes(L, true) : L[0]; r.material = m; r.parent = parent; r.isPickable = false; if (glow) GLOWM.push(r); if (GFX) { if (solid || m.name === 'platm') GFX.cast(r); else GFX.receive(r); } if (!flat) inkIt(r); return r; }
 function makeRoof(hw, rise, lift, G){
   var pos = [], uv = [], ind = [], nor = [];
   for (var a = 0; a <= G; a++) for (var b = 0; b <= G; b++) {
@@ -287,11 +294,12 @@ function makeRoof(hw, rise, lift, G){
       var pk = propOf(id); /* which room props this door gets */
       var cx = -Wi / 2 + (k + 0.5) * cw, zf = -W;
       var bk = BAB.MeshBuilder.CreatePlane('bk' + id, { width:cw, height:DH }, scene); bk.position.set(cx, 0.5, zf + DD); bk.parent = root; bk.isPickable = false;
-      var bt = dtex('pbkt' + id, 256, 192), bm = emat('pbk' + id, bt, 0.3); bk.material = bm; bkTex[id] = bt;
-      Pl(Lt, cw, DD, cx, 0.1, zf + DD / 2, Math.PI / 2, 0); Pl(Lc, cw, DD, cx, 0.9, zf + DD / 2, Math.PI / 2, 0);
-      var sdt = dtex('psdt' + id, 128, 128), sdm = emat('psd' + id, sdt, 0.95); sideTex[id] = sdt;
+      var bt = dtex('pbkt' + id, GFX ? 512 : 256, GFX ? 256 : 192), bm = paper('pbk' + id, bt, 0.3, 0.12, 'plaster'); bk.material = bm; bkTex[id] = bt;
+      var lampAt = GFX ? GFX.room(id, cx, cw, zf, root, DD, DH, 0.1, Math.min(cw * 0.94, DH * 0.94 * (window.innerWidth / Math.max(1, window.innerHeight) < 0.9 ? 440 / 680 : 1100 / 640))) : null;
+      if (GFX) Pl(Lt, cw, DD - 0.46, cx, 0.1, zf + DD / 2 + 0.23, Math.PI / 2, 0); else Pl(Lt, cw, DD, cx, 0.1, zf + DD / 2, Math.PI / 2, 0); Pl(Lc, cw, DD, cx, 0.9, zf + DD / 2, Math.PI / 2, 0);
+      var sdt = dtex('psdt' + id, GFX ? 512 : 128, GFX ? 512 : 128), sdm = paper('psd' + id, sdt, 0.95, 0.14, 'plaster'); sideTex[id] = sdt;
       [-1, 1].forEach(function (sg) { var spn = BAB.MeshBuilder.CreatePlane('sd' + id, { width:DD, height:DH, sideOrientation:BAB.Mesh.DOUBLESIDE }, scene); spn.position.set(cx + sg * (cw / 2 - 0.006), 0.5, zf + DD / 2); spn.rotation.y = Math.PI / 2; spn.parent = root; spn.isPickable = false; spn.material = sdm; });
-      (function (xl, xr, z, F) {
+      if (GFX) GFX.props(id, pk, cx - cw * 0.36, cx + cw * 0.36, zf + 0.585, 0.1, root); else (function (xl, xr, z, F) {
         function lap(x){ Bx(PLw, 0.14, 0.008, 0.1, x, F + 0.004, z); var sc = Bx(PLw, 0.14, 0.09, 0.008, x, F + 0.05, z + 0.055); sc.rotation.x = -0.25; var fc = Bx(PLwh, 0.12, 0.072, 0.004, x, F + 0.05, z + 0.049); fc.rotation.x = -0.25; }
         function cloud(x, y){ var vb = Sp(PLwh, 0.085, x, F + 0.05, z); vb.scaling.y = 1.15; Cy(PLwh, 0.04, 0.05, x, F + 0.115, z, 12); Cy(PLwh, 0.055, 0.012, x, F + 0.142, z, 12); }
         if (pk === 1) { Bx(PLq, 0.1, 0.045, 0.1, xl, F + 0.022, z); Cy(PLw, 0.022, 0.1, xl, F + 0.09, z, 6); var cA = Sp(PLgr, 0.09, xl - 0.02, F + 0.15, z); cA.scaling.y = 0.55; var cB = Sp(PLgr, 0.065, xl + 0.04, F + 0.125, z); cB.scaling.y = 0.55; cloud(xr, F + 0.16); }
@@ -310,27 +318,28 @@ function makeRoof(hw, rise, lift, G){
       for (var sd = 0; sd < 2; sd++) {
         var nd = new BAB.TransformNode('lfn' + id + sd, scene); nd.parent = root; nd.position.set(sd ? cx + cw / 2 : cx - cw / 2, 0.5, zf + 0.015);
         var lm = BAB.MeshBuilder.CreatePlane('lf' + id + sd, { width:lw, height:DH }, scene); lm.parent = nd; lm.position.x = sd ? -lw / 2 : lw / 2;
-        lm.material = emat('plf' + id + sd, lt[sd], 0.96); lm.metadata = { step:id }; nodes.push(nd); meshes.push(lm);
+        lm.material = paper('plf' + id + sd, lt[sd], 0.96, 0.24); if (GFX) GFX.cast(lm); lm.metadata = { step:id }; nodes.push(nd); meshes.push(lm);
       }
       leafTex[id] = lt; backMats[id] = bm;
-      doors[id] = { bt:bt, t:t, x:cx, y:Y0 + t * PT + 0.5 + PAGY, z:zf + 0.2, w:cw, h:DH, nL:nodes[0], nR:nodes[1], bm:bm, open:0 };
+      doors[id] = { bt:bt, t:t, x:cx, y:Y0 + t * PT + 0.5 + PAGY, z:zf + 0.2, w:cw, h:DH, nL:nodes[0], nR:nodes[1], bm:bm, open:0, lamp:lampAt ? [lampAt[0], Y0 + t * PT + PAGY + lampAt[1], lampAt[2]] : null, room:lampAt ? { id:id, x:cx, w:cw, z:zf, y:Y0 + t * PT + PAGY + 0.1, pool:lampAt.pool, walls:root.getChildMeshes(true).filter(function (m) { return m.name === 'bk' + id || m.name === 'sd' + id; }) } : null };
     });
-    var rz = W + 0.2, Lr = [];
-    Bx(Lr, 2 * rz, 0.035, 0.035, 0, 0.2, -rz); Bx(Lr, 0.035, 0.035, 2 * rz, -rz, 0.2, 0); Bx(Lr, 0.035, 0.035, 2 * rz, rz, 0.2, 0); Bx(Lr, 2 * rz, 0.035, 0.035, 0, 0.2, rz);
-    for (var rp = 0; rp <= 6; rp++) { var rx = -rz + rp * (2 * rz / 6); Bx(Lr, 0.04, 0.17, 0.04, rx, 0.12, -rz); Bx(Lr, 0.04, 0.17, 0.04, rx, 0.12, rz); Bx(Lr, 0.04, 0.17, 0.04, -rz, 0.12, rx); Bx(Lr, 0.04, 0.17, 0.04, rz, 0.12, rx); }
-    fuse(Lr, MR.lacq, root, false, true);
+    var rz = W + 0.2, Lr = [], Lfr = GFX ? [] : Lr; /* the front railing is its own piece, so it can fold down when a room opens */
+    Bx(Lfr, 2 * rz, 0.035, 0.035, 0, 0.2, -rz); Bx(Lr, 0.035, 0.035, 2 * rz, -rz, 0.2, 0); Bx(Lr, 0.035, 0.035, 2 * rz, rz, 0.2, 0); Bx(Lr, 2 * rz, 0.035, 0.035, 0, 0.2, rz);
+    for (var rp = 0; rp <= 6; rp++) { var rx = -rz + rp * (2 * rz / 6); Bx(Lfr, 0.04, 0.17, 0.04, rx, 0.12, -rz); Bx(Lr, 0.04, 0.17, 0.04, rx, 0.12, rz); Bx(Lr, 0.04, 0.17, 0.04, -rz, 0.12, rx); Bx(Lr, 0.04, 0.17, 0.04, rz, 0.12, rx); }
+    fuse(Lr, MR.lacq, root, false, true); if (GFX) frontRail[t] = fuse(Lfr, MR.lacq, root, false, true);
     var hw = W + 0.7, roof = makeRoof(hw, 0.5, 0.7, 20); roof.material = MR.roof; roof.parent = root; roof.position.y = BH - 0.02; roof.isPickable = false;
-    MR.roof.backFaceCulling = false; MR.roof.twoSidedLighting = true; MR.roof.emissiveColor = new BAB.Color3(0.07, 0.075, 0.09); MR.roof.specularColor = new BAB.Color3(0.12, 0.12, 0.14); MR.roof.specularPower = 24;
+    if (GFX) { MR.roof.backFaceCulling = false; DECO.push(GFX.temple(t, W, BH, root, roof, MR, t < 4 ? TW[t + 1] : 0.3)); }
+    else { MR.roof.backFaceCulling = false; MR.roof.twoSidedLighting = true; MR.roof.emissiveColor = new BAB.Color3(0.07, 0.075, 0.09); MR.roof.specularColor = new BAB.Color3(0.12, 0.12, 0.14); MR.roof.specularPower = 24; }
     Bx(Lw, 2 * W + 0.5, 0.07, 2 * W + 0.5, 0, BH - 0.05, 0);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (s) { Sp(Lg, 0.07, s[0] * hw, BH - 0.02 + 0.7 + 0.02, s[1] * hw); });
     [-1, 1].forEach(function (sx) {
       var ln = new BAB.TransformNode('ln', scene); ln.parent = root; ln.position.set(sx * (hw - 0.16), BH + 0.26, -(hw - 0.16));
       var cord = BAB.MeshBuilder.CreateCylinder('cord', { diameter:0.012, height:0.22, tessellation:4 }, scene); cord.parent = ln; cord.position.y = -0.06; cord.material = MR.wood; cord.isPickable = false;
-      var lm2 = BAB.MeshBuilder.CreateSphere('lant', { diameter:0.19, segments:12 }, scene); lm2.parent = ln; lm2.position.y = -0.26; lm2.scaling.set(1, 1.3, 1); lm2.material = MR.lant; lm2.isPickable = false; GLOWM.push(lm2); inkIt(lm2, 0.02);
+      var lm2 = BAB.MeshBuilder.CreateSphere('lant', { diameter:0.19, segments:12 }, scene); lm2.parent = ln; lm2.position.y = -0.26; lm2.scaling.set(1, 1.3, 1); lm2.material = MR.lant; lm2.isPickable = false; GLOWM.push(lm2); if (GFX) GFX.cast(lm2, false); inkIt(lm2, 0.02);
       var cap = BAB.MeshBuilder.CreateCylinder('lcap', { diameter:0.14, height:0.04, tessellation:8 }, scene); cap.parent = ln; cap.position.y = -0.06; cap.material = MR.gold; cap.isPickable = false;
       lanterns.push(ln);
     });
-    [[PLw, MR.wood], [PLg, MR.gold], [PLq, MR.lacq], [PLgr, MR.green], [PLwh, MR.white]].forEach(function (q) { var pm = fuse(q[0], q[1], root, false, true); if (pm) inkIt(pm, 0.007); }); fuse(Lw, MR.wood, root); fuse(Lg, MR.gold, root, true); fuse(Lq, MR.lacq, root); fuse(Lt, MR.tat, root, false, true); fuse(Lf, MR.lat, root, false, true); fuse(Lc, MR.ceil, root, false, true); fuse(Ls, MR.side, root, false, true);
+    [[PLw, MR.wood], [PLg, MR.gold], [PLq, MR.lacq], [PLgr, MR.green], [PLwh, MR.white]].forEach(function (q) { var pm = fuse(q[0], q[1], root, false, true); if (pm) pm.nkIn = 1; if (pm) inkIt(pm, 0.007); }); fuse(Lw, MR.wood, root); fuse(Lg, MR.gold, root, true); fuse(Lq, MR.lacq, root); var inT = fuse(Lt, MR.tat, root, false, true); if (inT) inT.nkIn = 1; fuse(Lf, MR.lat, root, false, true); var inC = fuse(Lc, MR.ceil, root, false, true); if (inC) inC.nkIn = 1; fuse(Ls, MR.side, root, false, true);
   }
   finRoot = new BAB.TransformNode('fin', scene); finRoot.parent = pag; finRoot.position.y = Y0 + 4 * PT + BH - 0.02 + 0.5;
   var LF = [], LR = [];
@@ -340,13 +349,19 @@ function makeRoof(hw, rise, lift, G){
   var flame = BAB.MeshBuilder.CreateSphere('flame', { diameter:0.16, segments:8 }, scene); flame.parent = finRoot; flame.position.y = 1.5; flame.scaling.set(1, 1.5, 1); flame.material = MR.lant; flame.isPickable = false; GLOWM.push(flame);
 })();
 /* koi pond around the base (mirrors the pagoda on larger screens) */
-var PONDY = Y0 - 0.43, waterTex = dtex('pwater', 512, 512), pond = BAB.MeshBuilder.CreateDisc('pond', { radius:9.5, tessellation:64 }, scene), pondMat = new BAB.StandardMaterial('pondm', scene), mirror = null;
+var PONDY = Y0 - 0.43, waterTex = dtex('pwater', 512, 512), pond, pondMat, mirror = null, koi = [];
+if (GFX) {
+  pond = GFX.makePond(PONDY + PAGY, Y0 + PAGY - 0.45, pag, TW[0] + 1.2);
+  pag.getChildMeshes(false).forEach(function (m) { if (!/^(cord|sd|bk|gw|gl|gg|gk|nin)/.test(m.name)) GFX.reflect(m); });
+} else {
+pond = BAB.MeshBuilder.CreateDisc('pond', { radius:9.5, tessellation:64 }, scene); pondMat = new BAB.StandardMaterial('pondm', scene);
 pond.rotation.x = Math.PI / 2; pond.parent = pag; pond.position.y = PONDY; pond.isPickable = false; pondMat.diffuseTexture = waterTex; waterTex.uScale = 3; waterTex.vScale = 3; pondMat.specularColor = new BAB.Color3(0.25, 0.3, 0.35); pondMat.alpha = 0.9; pondMat.backFaceCulling = false; pond.material = pondMat;
 try { if (window.innerWidth >= 760) { mirror = new BAB.MirrorTexture('mir', 512, scene, true); mirror.mirrorPlane = new BAB.Plane(0, -1, 0, PONDY + PAGY); mirror.level = 0.42; mirror.renderList = pag.getChildMeshes(false).filter(function (m) { return m !== pond; }); pondMat.reflectionTexture = mirror; } } catch (e) { mirror = null; }
-var koiTex = dtex('pkoi', 128, 64), koi = []; koiTex.hasAlpha = true;
+var koiTex = dtex('pkoi', 128, 64); koiTex.hasAlpha = true;
 (function () { var c = koiTex.getContext(); c.clearRect(0, 0, 128, 64); c.fillStyle = '#F4EDE0'; c.beginPath(); c.ellipse(70, 32, 38, 13, 0, 0, 7); c.fill(); c.beginPath(); c.moveTo(36, 32); c.lineTo(8, 14); c.lineTo(16, 32); c.lineTo(8, 50); c.closePath(); c.fill();
   c.fillStyle = '#E2562C'; c.beginPath(); c.ellipse(84, 30, 16, 9, 0.2, 0, 7); c.fill(); c.beginPath(); c.ellipse(54, 34, 9, 6, -0.3, 0, 7); c.fill(); c.fillStyle = '#1B2236'; c.beginPath(); c.arc(98, 28, 2.2, 0, 7); c.fill(); koiTex.update(true); })();
 for (var kf = 0; kf < 5; kf++) { var km = BAB.MeshBuilder.CreatePlane('koi' + kf, { width:0.9, height:0.45 }, scene), kmt = emat('pkoim' + kf, koiTex, 1); kmt.opacityTexture = koiTex; km.material = kmt; km.parent = pag; km.rotation.x = Math.PI / 2; km.isPickable = false; km.metadata = { r:4.6 + kf * 0.8, sp:(kf % 2 ? -1 : 1) * (0.16 + kf * 0.03), ph:kf * 1.7 }; koi.push(km); }
+}
 /* a floating staircase that winds once around the pagoda per tier; the camera walks it between floors */
 var PATHM = emat('ppathm', null, 1), pathL = [], stairL = [], HX0 = Y0 - 0.34, HX1 = Y0 + 4 * PT + 0.08;
 function stairR(yl){ var t = Math.max(0, Math.min(4, (yl - Y0) / PT)), k = Math.min(3, Math.floor(t)), w = TW[k] + (TW[k + 1] - TW[k]) * (t - k); return 1.41 * (w + 0.7) + 0.45; }
@@ -429,6 +444,19 @@ function paintMist(){
   c.globalCompositeOperation = 'destination-out'; var f = c.createLinearGradient(0, 0, 0, 128); f.addColorStop(0, 'rgba(0,0,0,.9)'); f.addColorStop(0.35, 'rgba(0,0,0,0)'); f.addColorStop(0.75, 'rgba(0,0,0,0)'); f.addColorStop(1, 'rgba(0,0,0,.9)'); c.fillStyle = f; c.fillRect(0, 0, 1024, 128); var fh = c.createLinearGradient(0, 0, 1024, 0); fh.addColorStop(0, 'rgba(0,0,0,1)'); fh.addColorStop(0.22, 'rgba(0,0,0,0)'); fh.addColorStop(0.78, 'rgba(0,0,0,0)'); fh.addColorStop(1, 'rgba(0,0,0,1)'); c.fillStyle = fh; c.fillRect(0, 0, 1024, 128); c.globalCompositeOperation = 'source-over';
   mistTex.update(true);
 }
+/* rooms drawn by gfx.js: plain handmade paper on the sides, earthen plaster with gold leaf clouds at the back */
+function paintWashi(tex, i){
+  var c = tex.getContext(), W = 512, R = rng(61 + i * 7), g = c.createLinearGradient(0, 0, 0, W); g.addColorStop(0, '#F6EAD0'); g.addColorStop(1, '#EBD6AE'); c.fillStyle = g; c.fillRect(0, 0, W, W);
+  for (var k = 0; k < 260; k++) { c.strokeStyle = R() > 0.5 ? 'rgba(255,250,232,.35)' : 'rgba(150,118,70,.16)'; c.lineWidth = 0.6 + R(); var x = R() * W, y = R() * W, a = R() * 6.3, l = 8 + R() * 26; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + R() * 6, y + Math.sin(a) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); } /* the long fibres in handmade paper. What shows on it now is the real shadow of the trees outside */
+  tex.update(true);
+}
+function paintPlaster(tex, i){
+  var c = tex.getContext(), R = rng(143 + i * 11), g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#C79F63'); g.addColorStop(0.5, '#DDBE86'); g.addColorStop(1, '#B98C50'); c.fillStyle = g; c.fillRect(0, 0, 512, 256);
+  for (var k = 0; k < 900; k++) { c.fillStyle = R() > 0.5 ? 'rgba(255,240,205,.10)' : 'rgba(96,62,28,.10)'; c.fillRect(R() * 512, R() * 256, 1 + R() * 5, 1); }
+  c.fillStyle = 'rgba(240,204,128,.34)'; [[40, 96], [92, 168], [468, 80], [424, 150], [250, 40]].forEach(function (p) { for (var q = 0; q < 5; q++) { c.beginPath(); c.ellipse(p[0] + (q - 2) * 20, p[1] + (q % 2) * 7, 22, 8 + R() * 4, 0, 0, 7); c.fill(); } });
+  [[0, 0, 60, 0], [512, 0, 452, 0], [0, 0, 0, 40], [0, 256, 0, 206]].forEach(function (e) { g = c.createLinearGradient(e[0], e[1], e[2], e[3]); g.addColorStop(0, 'rgba(50,28,10,.5)'); g.addColorStop(1, 'rgba(50,28,10,0)'); c.fillStyle = g; c.fillRect(0, 0, 512, 256); }); /* corners get less light */
+  tex.update(true);
+}
 function paintSide(tex, i){
   var c = tex.getContext(), g = c.createLinearGradient(0, 0, 0, 128); g.addColorStop(0, '#F1DDB0'); g.addColorStop(1, '#D8B77A'); c.fillStyle = g; c.fillRect(0, 0, 128, 128);
   c.strokeStyle = 'rgba(90,50,20,.5)'; c.lineWidth = 3; c.strokeRect(10, 10, 108, 108); c.lineWidth = 1; c.strokeRect(15, 15, 98, 98);
@@ -449,14 +477,17 @@ function paintSide(tex, i){
   tex.update(true);
 }
 var REF = { wood:'#2E221B', lacq:'#8E3324', gold:'#A8854E', roof:'#46546B', lant:'#C25B3C', stone:'#B9B2A2' };
-function paintPagoda(){
-  MR.wood.diffuseColor = c3(REF.wood); MR.lacq.diffuseColor = c3(REF.lacq).scale(0.9); MR.lacq.specularColor = new BAB.Color3(0.18, 0.16, 0.14); MR.lacq.specularPower = 36; MR.gold.diffuseColor = c3(REF.gold); MR.gold.specularColor = new BAB.Color3(0.35, 0.3, 0.22); MR.gold.emissiveColor = c3(REF.gold).scale(0.12); MR.stone.diffuseColor = c3(REF.stone); MR.lant.diffuseColor = c3(REF.lant); MR.lant.emissiveColor = c3(REF.lant).scale(0.55);
-  MR.ceil.emissiveColor = c3('#5A2F26'); MR.side.emissiveColor = c3('#E7C98A').scale(0.78); sunMat.emissiveColor = c3(T.core);
-  PATHM.emissiveColor = c3(T.sand); paintWater(); paintRoof(); paintTatami(); paintLattice(); paintBack(); paintRays(); paintMist();
-  for (var i = 0; i < N; i++) if (leafTex[i]) { paintLeaf(leafTex[i][0], i, 0); paintLeaf(leafTex[i][1], i, 1); if (sideTex[i]) paintSide(sideTex[i], propOf(i)); }
+function paintPagoda(first){
+  if (GFX) { MR.wood.diffuseColor = c3('#4A3527'); MR.lacq.diffuseColor = c3('#A23A26'); MR.gold.diffuseColor = c3('#D9A95A'); MR.stone.diffuseColor = c3(REF.stone); MR.roof.diffuseColor = c3('#59677C'); MR.lant.diffuseColor = c3('#E9B38A'); MR.ceil.diffuseColor = c3('#7A6048'); MR.side.emissiveColor = c3('#E7C98A').scale(0.78); sunMat.emissiveColor = c3(T.core); }
+  else { MR.wood.diffuseColor = c3(REF.wood); MR.lacq.diffuseColor = c3(REF.lacq).scale(0.9); MR.lacq.specularColor = new BAB.Color3(0.18, 0.16, 0.14); MR.lacq.specularPower = 36; MR.gold.diffuseColor = c3(REF.gold); MR.gold.specularColor = new BAB.Color3(0.35, 0.3, 0.22); MR.gold.emissiveColor = c3(REF.gold).scale(0.12); MR.stone.diffuseColor = c3(REF.stone); MR.lant.diffuseColor = c3(REF.lant); MR.lant.emissiveColor = c3(REF.lant).scale(0.55);
+  MR.ceil.emissiveColor = c3('#5A2F26'); MR.side.emissiveColor = c3('#E7C98A').scale(0.78); sunMat.emissiveColor = c3(T.core); }
+  PATHM.emissiveColor = c3(T.sand); if (!GFX) { paintWater(); paintRoof(); paintRays(); paintMist(); } paintLattice(); if (!GFX) { paintTatami(); paintBack(); }
+  if (!first) for (var i = 0; i < N; i++) paintDoor(i);
+}
+function paintDoor(i){ if (leafTex[i]) { paintLeaf(leafTex[i][0], i, 0); paintLeaf(leafTex[i][1], i, 1); if (GFX) { if (sideTex[i]) paintWashi(sideTex[i], i); if (bkTex[i]) paintPlaster(bkTex[i], i); } else if (sideTex[i]) paintSide(sideTex[i], propOf(i)); }
 }
 function buildPieceMats(){ paintPagoda(); }
-paintPagoda();
+paintPagoda(true); /* the painted doors wait for the font, see the start section */
 /* a stand-in for "pieces": the door leaves, so clicking a door still jumps to its section */
 var pieces = []; doors.forEach(function (d, i) { pieces[i] = { metadata:{ step:i } }; });
 
@@ -470,7 +501,7 @@ var GHOSTC = c3('#2B4E78'); /* blueprint blue, so the outline never reads as a r
     var B = { wood:[], frame:[], wall:[], leaf:[], gold:[], roof:null, roofY:0, lant:[lanterns[t * 2], lanterns[t * 2 + 1]], ghosts:[] };
     root.getChildMeshes(false).forEach(function (m) {
       var n = m.name, mn = m.material ? m.material.name : '';
-      if (/^(lant|cord|lcap)/.test(n)) return;
+      if (/^(lant|cord|lcap|gw|gl|gg|gr|gt|gk|soffit)/.test(n) || n === 'nin') return;
       if (n === 'roof') { B.roof = m; B.roofY = m.position.y; }
       else if (/^lf/.test(n)) B.leaf.push(m);
       else if (/^(bk|sd)/.test(n) || /^(ptatm|platm|pceil|pside)$/.test(mn)) B.wall.push(m);
@@ -478,11 +509,16 @@ var GHOSTC = c3('#2B4E78'); /* blueprint blue, so the outline never reads as a r
       else if (mn === 'pgold') B.gold.push(m);
       else B.wood.push(m);
     });
+    B.roofKids = []; if (DECO[t]) { B.wood = B.wood.concat(DECO[t].wood); B.frame = B.frame.concat(DECO[t].frame); B.gold = B.gold.concat(DECO[t].gold); B.roofKids = DECO[t].roof; }
+    B.inside = root.getChildMeshes(false).filter(function (m) { return m.nkIn || /^(bk|sd)\d/.test(m.name) || (m.parent && m.parent.nkIn); }); B.shown = 1;
     BUILD.push(B);
   });
 })();
+/* what is inside a room is only drawn while one of that floor's doors is open */
+function showInside(t, on){ var B = BUILD[t]; if (B.shown === on) return; B.shown = on; B.inside.forEach(function (m) { m.isVisible = on === 2 ? !m.nkFine : !!on; }); } /* 2: seen from far away, so the small things on shelves and floors are left out */
+var builtDone = false;
 function applyBuild(iu, dir){
-  var done = iu >= 1;
+  var done = iu >= 1; if (done && builtDone) return; builtDone = done; /* once it stands, there is nothing left to move */
   platRoot.scaling.set(1, Math.max(0.001, ease(seg(iu, 0.0, 0.1))), 1);
   for (var t = 0; t < 5; t++) {
     var B = BUILD[t], s0 = 0.1 + t * 0.14, st = done ? 1 : seg(iu, s0, s0 + 0.34);
@@ -492,89 +528,35 @@ function applyBuild(iu, dir){
     var a = ease(seg(st, 0, 0.3)), b = ease(seg(st, 0.12, 0.45)), c = seg(st, 0.3, 0.6), d = ease(seg(st, 0.42, 0.72)), e = seg(st, 0.55, 0.8), r = ease(seg(st, 0.55, 0.95)), l = ease(seg(st, 0.82, 1));
     B.wood.forEach(function (m) { m.scaling.y = Math.max(0.001, a); });
     B.frame.forEach(function (m) { m.scaling.y = Math.max(0.001, b); });
-    B.wall.forEach(function (m) { m.visibility = c; m.setEnabled(c > 0.001); });
+    B.wall.forEach(function (m) { if (GFX) m.scaling.y = Math.max(0.001, c); else m.visibility = c; m.setEnabled(c > 0.001); });
     B.leaf.forEach(function (m) { m.scaling.y = Math.max(0.001, d); });
-    B.gold.forEach(function (m) { m.visibility = e; m.setEnabled(e > 0.001); });
-    if (B.roof) { var up = dir < 0 ? 2.6 : 1.2; B.roof.position.y = B.roofY + (1 - r) * up; B.roof.scaling.set(0.8 + 0.2 * r, 1, 0.8 + 0.2 * r); B.roof.rotation.y = (1 - r) * (dir < 0 ? 0.7 : 0.18); B.roof.visibility = r; B.roof.setEnabled(r > 0.001); }
+    B.gold.forEach(function (m) { if (GFX) m.scaling.y = Math.max(0.001, e); else m.visibility = e; m.setEnabled(e > 0.001); });
+    if (B.roof) { var up = dir < 0 ? 2.6 : 1.2; B.roof.position.y = B.roofY + (1 - r) * up; if (GFX) B.roof.scaling.set(0.02 + 0.98 * r, 0.1 + 0.9 * r, 0.02 + 0.98 * r); else B.roof.scaling.set(0.8 + 0.2 * r, 1, 0.8 + 0.2 * r); /* the roof opens out like a fan as it comes down */ B.roof.rotation.y = (1 - r) * (dir < 0 ? 0.7 : 0.18); if (!GFX) B.roof.visibility = r; B.roof.setEnabled(r > 0.001); }
     B.lant.forEach(function (n) { if (n) n.scaling.setAll(Math.max(0.001, l)); });
   }
   var lf = done ? 1 : seg(iu, 0.84, 1); finRoot.setEnabled(lf > 0.001); finRoot.scaling.set(1, Math.max(0.001, ease(lf)), 1); finRoot.position.y = Y0 + 4 * PT + BH - 0.02 + 0.5;
 }
 /* ---------- cloud curtain: original swirl clouds (xiangyun style), parted by the slider ---------- */
 var CL = { open:0, planes:[], tex:[], asp:0, Z:2.2 };
-function cloudPaint(c, W, H, side, seed){
-  /* flat aqua sky; line-drawn clouds: a beige back layer, an ivory front layer, thin ink outlines, inward curls, long wisps */
-  var R2 = rng(seed), SKY = '#9EDAD3', INK = '#3F4C4F', IV = '#F6F2EA', BG2 = '#E9E1D4', k = H / 1024, LW = 1.25 * k;
-  var seamX = side < 0 ? W * 0.8 : W * 0.2;
-  function inSide(x){ return side < 0 ? x < seamX + 80 * k : x > seamX - 80 * k; }
-  c.clearRect(0, 0, W, H); c.fillStyle = SKY;
-  if (side < 0) c.fillRect(0, 0, seamX, H); else c.fillRect(seamX, 0, W - seamX, H);
-  for (var y = -20; y < H + 60; y += 64 * k) { var r = (46 + R2() * 46) * k; c.beginPath(); c.arc(seamX - side * 0.2 * r, y, r, 0, 7); c.fill(); }
-  c.lineJoin = 'round'; c.lineCap = 'round';
-  function curl(cx, cy, r, dir){ /* a stroke that sweeps along the puff and spirals inward */
-    c.lineWidth = LW; c.strokeStyle = INK; c.beginPath();
-    for (var t = 0; t <= 1.0001; t += 0.02) {
-      var a = Math.PI * (dir > 0 ? 0.95 : 0.05) + dir * t * Math.PI * 2.35, rr = r * (1 - 0.82 * Math.pow(t, 0.8));
-      var px = cx + Math.cos(a) * rr * (dir > 0 ? 1 : 1), py = cy + Math.sin(a) * rr * 0.92;
-      if (t === 0) c.moveTo(px, py); else c.lineTo(px, py);
-    }
-    c.stroke();
-  }
-  function layer(x, y, w, h, fill, details){
-    var n = Math.max(4, Math.round(w / (h * 0.3))), B = [];
-    for (var b = 0; b < n; b++) { var f = (b + 0.5) / n; B.push([x + f * w + (R2() - 0.5) * h * 0.1, y - h * 0.42 * Math.pow(Math.sin(Math.PI * f), 0.8) - R2() * h * 0.08, h * (0.17 + R2() * 0.12)]); }
-    for (var u = 0; u < Math.round(n / 2.5); u++) { var f2 = 0.2 + R2() * 0.6; B.push([x + w * f2, y - h * (0.52 + R2() * 0.2) * Math.sin(Math.PI * f2), h * (0.16 + R2() * 0.12)]); }
-    for (var q = 0; q < n - 1; q++) B.push([x + (q + 0.8) / n * w, y + h * 0.04, h * (0.12 + R2() * 0.06)]);
-    c.strokeStyle = INK; c.lineWidth = LW * 2.2;
-    B.forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], p[2], 0, 7); c.stroke(); });
-    c.beginPath(); c.ellipse(x + w / 2, y - h * 0.12, w / 2 - h * 0.05, h * 0.26, 0, 0, 7); c.stroke();
-    c.fillStyle = fill; c.beginPath(); c.ellipse(x + w / 2, y - h * 0.12, w / 2 - h * 0.05, h * 0.26, 0, 0, 7); c.fill();
-    B.forEach(function (p) { c.beginPath(); c.arc(p[0], p[1], p[2], 0, 7); c.fill(); });
-    if (!details) return;
-    B.forEach(function (p, m) {
-      if (m % 2 === 0) { c.lineWidth = LW; c.strokeStyle = INK; c.beginPath(); c.arc(p[0] + p[2] * 0.2, p[1] + p[2] * 0.25, p[2] * 0.85, Math.PI * 1.0, Math.PI * 1.6); c.stroke(); } /* sub-puff contour */
-      if (p[2] > h * 0.2 && R2() < 0.6) curl(p[0] + (R2() - 0.5) * p[2] * 0.4, p[1] + p[2] * 0.15, p[2] * 0.62, R2() < 0.5 ? 1 : -1);
-    });
-  }
-  function cloud(x, y, w, h){
-    layer(x + w * 0.12, y - h * 0.28, w * 0.75, h * 0.9, BG2, true); /* back layer, a little higher */
-    layer(x, y, w, h, IV, true);                                     /* front layer */
-  }
-  function wisp(x, y, len, th, dir){
-    var N = 48, top = [], bot = [], A = th * (0.8 + R2() * 1.2), ph = R2() * 6, fr = 1.2 + R2() * 1.6;
-    for (var i = 0; i <= N; i++) { var t = i / N, px = x + t * len, py = y + Math.sin(t * Math.PI * fr + ph) * A, wdt = th * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.08)), 0.6); top.push([px, py - wdt * 0.5]); bot.push([px, py + wdt * 0.5]); }
-    c.beginPath(); top.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); for (var b = bot.length - 1; b >= 0; b--) c.lineTo(bot[b][0], bot[b][1]); c.closePath();
-    c.fillStyle = IV; c.fill(); c.lineWidth = LW; c.strokeStyle = INK; c.stroke();
-    var ex = dir > 0 ? top[0] : top[N]; curl(ex[0] + dir * th * 0.2, ex[1] + th * 0.25, th * 0.9, -dir);
-  }
-  for (var wy = 20 * k; wy < H; wy += (46 + R2() * 46) * k) { var wx = (R2() * 0.9 - 0.15) * W, ln = (220 + R2() * 380) * k; if (inSide(wx + ln / 2)) wisp(wx, wy, ln, (7 + R2() * 9) * k, R2() < 0.5 ? 1 : -1); }
-  [0.2, 0.47, 0.74, 0.98].forEach(function (ry, ri) {
-    var xx = -160 * k + (ri % 2) * 170 * k + R2() * 80 * k;
-    while (xx < W + 60 * k) {
-      var big = R2() < 0.5, w = (big ? 320 + R2() * 220 : 150 + R2() * 110) * k, h = (big ? 170 + R2() * 70 : 90 + R2() * 40) * k;
-      if (inSide(xx + w / 2)) { cloud(xx, ry * H + (R2() - 0.5) * 50 * k, w, h); if (R2() < 0.6) wisp(xx + w * 0.55, ry * H + h * 0.12, (160 + R2() * 220) * k, (8 + R2() * 6) * k, 1); }
-      xx += w + (70 + R2() * 180) * k;
-    }
-  });
-  for (var sy = 40 * k; sy < H; sy += 180 * k) cloud(seamX - 140 * k + (R2() - 0.5) * 50 * k, sy + 70 * k + R2() * 30 * k, 280 * k, 130 * k); /* seam clouds hide the join */
-}
+/* cloudPaint lives in engine/boot.js, because the start page draws the same clouds before the 3D arrives */
 var GY = Y0 + PAGY - 0.45, EYE = 1.5; /* ground level, and the walker's eye height above it */
 (function buildApproach(){
   /* raked gravel ground that fades out into the painted landscape */
-  var gt = dtex('gravelT', 1024, 1024), c = gt.getContext(), C = 512;
+  var gt = dtex('gravelT', GFX ? 8 : 1024, GFX ? 8 : 1024), c = gt.getContext(), C = 512; /* gfx.js makes its own gravel */
   var gr = c.createRadialGradient(C, C, 0, C, C, C); gr.addColorStop(0, 'rgba(222,208,174,1)'); gr.addColorStop(0.55, 'rgba(218,203,168,1)'); gr.addColorStop(1, 'rgba(214,198,162,0)');
   c.clearRect(0, 0, 1024, 1024); c.fillStyle = gr; c.fillRect(0, 0, 1024, 1024);
   c.globalCompositeOperation = 'source-atop'; c.strokeStyle = 'rgba(140,118,82,.42)'; c.lineWidth = 2.4;
   for (var r = 150; r < 512; r += 9) { c.beginPath(); c.arc(C, C, r, 0, 7); c.stroke(); } /* raked rings around the pagoda */
   c.globalCompositeOperation = 'source-over'; gt.hasAlpha = true; gt.update(true);
-  var gm = new BAB.StandardMaterial('gravelM', scene); gm.diffuseTexture = gt; gm.opacityTexture = gt; gm.specularColor = new BAB.Color3(0, 0, 0); gm.emissiveColor = new BAB.Color3(0.18, 0.17, 0.15);
-  var ground = BAB.MeshBuilder.CreateDisc('ground', { radius:34, tessellation:72 }, scene); ground.rotation.x = Math.PI / 2; ground.position.y = GY - 0.03; ground.material = gm; ground.isPickable = false;
+  var gm = GFX ? GFX.gravel() : new BAB.StandardMaterial('gravelM', scene); if (!GFX) { gm.diffuseTexture = gt; gm.opacityTexture = gt; } if (!GFX) gm.specularColor = new BAB.Color3(0, 0, 0); if (!GFX) gm.emissiveColor = new BAB.Color3(0.18, 0.17, 0.15);
+  var ground = BAB.MeshBuilder.CreateDisc('ground', { radius:34, tessellation:72 }, scene); ground.rotation.x = Math.PI / 2; ground.position.y = GY - 0.03; ground.material = gm; ground.isPickable = false; if (GFX) { GFX.receive(ground); GFX.plantTrees(GY, PONDY + PAGY); }
   /* stone path from far away to the pond, then stepping stones to the pagoda steps */
   var R3 = rng(77), LS = [], LL = [], stone = mat('pathStone', '#A8A193', 0.08, 20), stone2 = mat('pathStone2', '#948D80', 0.06, 20);
   for (var z = -46; z < -9.4; z += 0.98) { var b = BAB.MeshBuilder.CreateBox('ps', { width:1.75 + R3() * 0.12, height:0.1, depth:0.84 }, scene); b.position.set((R3() - 0.5) * 0.06, GY + 0.04, z); b.rotation.y = (R3() - 0.5) * 0.04; LS.push(b); }
   for (var e = -46; e < -9.4; e += 0.5) [-1, 1].forEach(function (sx) { var k = BAB.MeshBuilder.CreateBox('pe', { width:0.12, height:0.06, depth:0.46 }, scene); k.position.set(sx * 1.02, GY + 0.02, e); LL.push(k); }); /* edging */
   for (var w = -9.0; w < -3.7; w += 1.06) { var st = BAB.MeshBuilder.CreateCylinder('pw', { height:0.14, diameter:0.95 + R3() * 0.15, tessellation:9 }, scene); st.position.set((R3() - 0.5) * 0.18, GY + 0.09, w); st.rotation.y = R3() * 3; LS.push(st); }
-  var pm1 = BAB.Mesh.MergeMeshes(LS, true); pm1.material = stone; pm1.isPickable = false;
+  if (GFX) LS.concat(LL).forEach(GFX.fitUV);
+  var pm1 = BAB.Mesh.MergeMeshes(LS, true); if (GFX) GFX.cast(pm1); pm1.material = stone; pm1.isPickable = false;
   var pm2 = BAB.Mesh.MergeMeshes(LL, true); pm2.material = stone2; pm2.isPickable = false;
   /* stone lanterns (toro) in pairs along the path */
   var LT = [], LTl = [], lit = new BAB.StandardMaterial('toroLit', scene); lit.disableLighting = true; lit.emissiveColor = c3('#F2C57C');
@@ -587,7 +569,8 @@ var GY = Y0 + PAGY - 0.45, EYE = 1.5; /* ground level, and the walker's eye heig
     var tip = BAB.MeshBuilder.CreateSphere('ttip', { diameter:0.1, segments:6 }, scene); tip.position.set(x, y + 1.6, zz); LT.push(tip);
     var lb = BAB.MeshBuilder.CreateBox('tlight', { width:0.34, height:0.3, depth:0.34 }, scene); lb.position.set(x, y + 1.21, zz); LTl.push(lb);
   }); });
-  var tm = BAB.Mesh.MergeMeshes(LT, true); tm.material = stone2; tm.isPickable = false;
+  if (GFX) LT.forEach(GFX.fitUV);
+  var tm = BAB.Mesh.MergeMeshes(LT, true); if (GFX) GFX.cast(tm); tm.material = stone2; tm.isPickable = false;
   var tl = BAB.Mesh.MergeMeshes(LTl, true); tl.material = lit; tl.isPickable = false; GLOWM.push(tl);
 })();
 var TOR = new BAB.TransformNode('torii', scene); TOR.position.set(0, GY - 0.02, -13.6);
@@ -607,17 +590,18 @@ var TOR = new BAB.TransformNode('torii', scene); TOR.position.set(0, GY - 0.02, 
     var x0 = q * 0.62, x1 = x0 + 0.62, f = function (x) { return PH + 0.32 + 0.0022 * Math.pow(Math.abs(x), 4); }, y0 = f(x0), y1 = f(x1);
     var sg = BAB.MeshBuilder.CreateBox('tks', { width:Math.hypot(0.62, y1 - y0) + 0.02, height:0.32, depth:0.5 }, scene); sg.position.set((x0 + x1) / 2, (y0 + y1) / 2, 0); sg.rotation.z = Math.atan2(y1 - y0, 0.62); Lb.push(sg);
   }
-  [[Lr, red], [Lb, blk], [Lg, gld]].forEach(function (g) { var m = BAB.Mesh.MergeMeshes(g[0], true); m.material = g[1]; m.parent = TOR; m.isPickable = false; });
+  [[Lr, red], [Lb, blk], [Lg, gld]].forEach(function (g) { if (GFX) g[0].forEach(GFX.fitUV); var m = BAB.Mesh.MergeMeshes(g[0], true); if (GFX) GFX.cast(m); m.material = g[1]; m.parent = TOR; m.isPickable = false; });
   TOR.setEnabled(false);
 })();
+var BOOT = window.NKBOOT;
 function buildClouds(){
   var asp = engine.getRenderWidth() / Math.max(1, engine.getRenderHeight()); if (Math.abs(asp - CL.asp) < 0.02 && CL.planes.length) return; CL.asp = asp;
   CL.planes.forEach(function (p) { p.dispose(false, true); }); CL.planes = []; CL.tex = [];
   var h = 2 * CL.Z * Math.tan(FOV / 2), w = h * asp, pw = 0.7 * w, TH = 1024, TW2 = Math.min(2048, Math.round(TH * pw / h));
   [-1, 1].forEach(function (side, i) {
-    var tx = new BAB.DynamicTexture('cloudT' + i, { width:TW2, height:TH }, scene, true); tx.hasAlpha = true; cloudPaint(tx.getContext(), TW2, TH, side, 11 + i * 7); tx.update(true);
+    var bc = BOOT.asp && Math.abs(BOOT.asp - asp) < 0.02 && BOOT.c[i]; var tx = new BAB.DynamicTexture('cloudT' + i, bc || { width:TW2, height:TH }, scene, true); tx.hasAlpha = true; if (!bc) BOOT.paint(tx.getContext(), TW2, TH, side, 11 + i * 7); tx.update(true);
     var m = emat('cloudM' + i, tx, 1); m.opacityTexture = tx; m.imageProcessingConfiguration = plainIP; m.backFaceCulling = false;
-    var p = BAB.MeshBuilder.CreatePlane('cloud' + i, { width:pw, height:h * 1.04 }, scene); p.material = m; p.parent = cam; p.isPickable = false; p.applyFog = false;
+    var p = BAB.MeshBuilder.CreatePlane('cloud' + i, { width:pw, height:h * 1.04 }, scene); p.material = m; p.parent = cam; p.isPickable = false; p.applyFog = false; if (GFX) GFX.ui(p);
     p.metadata = { side:side, x:side * 0.21 * w, w:w }; p.position.set(p.metadata.x, 0, CL.Z - i * 0.02); CL.planes.push(p); CL.tex.push(tx);
   });
 }
@@ -628,20 +612,22 @@ function placeClouds(dt){
   CL.planes.forEach(function (p) { var md = p.metadata; p.setEnabled(vis > 0.001); p.position.x = md.x + md.side * t * md.w * 0.62; p.position.y = -t * md.w * 0.02; p.rotation.z = md.side * t * 0.06; p.visibility = vis; });
 }
 var panels = [], panelTex = [], panelCtx = [], PM = [], rods = [];
-[0, 1].forEach(function (k) { var rd = BAB.MeshBuilder.CreateCylinder('rod' + k, { diameter:1, height:1, tessellation:12 }, scene); rd.rotation.z = Math.PI / 2; rd.material = MR.wood; rd.isPickable = false; rd.renderingGroupId = 1; rd.setEnabled(false); rods.push(rd); });
+[0, 1].forEach(function (k) { var rd = BAB.MeshBuilder.CreateCylinder('rod' + k, { diameter:1, height:1, tessellation:12 }, scene); rd.rotation.z = Math.PI / 2; rd.material = MR.wood; rd.isPickable = false; rd.renderingGroupId = 1; if (GFX) GFX.ui(rd); rd.setEnabled(false); rods.push(rd); });
 for (var j = 0; j < N; j++) {
   var pl = BAB.MeshBuilder.CreatePlane('panel' + j, { width:1, height:1 }, scene);
   var pm = new BAB.StandardMaterial('panelm' + j, scene);
   pm.disableLighting = true; pm.backFaceCulling = false; pm.diffuseColor = new BAB.Color3(0,0,0); pm.specularColor = new BAB.Color3(0,0,0); pm.emissiveColor = new BAB.Color3(0,0,0);
   pm.imageProcessingConfiguration = plainIP; pl.applyFog = false;
-  pl.material = pm; pl.setEnabled(false); pl.isPickable = false; pl.renderingGroupId = 1;
+  pl.material = pm; pl.setEnabled(false); pl.isPickable = false; pl.renderingGroupId = 1; if (GFX) GFX.ui(pl);
   panels.push(pl); PM.push(pm);
 }
 
-var glow = new BAB.GlowLayer('glow', scene, { mainTextureFixedSize:512, blurKernelSize:24 }); glow.intensity = 0.3;
+var glow = { addIncludedOnlyMesh:function () {}, intensity:0 }; /* lantern glow is drawn by gfx.js as soft sprites */
 GLOWM.forEach(function (m) { glow.addIncludedOnlyMesh(m); });
 var tether = BAB.MeshBuilder.CreateLineSystem('tether', { lines:[[new BAB.Vector3(0,0,0), new BAB.Vector3(0,0.1,0)],[new BAB.Vector3(0,0,0), new BAB.Vector3(0,0.1,0)],[new BAB.Vector3(0,0,0), new BAB.Vector3(0,0.1,0)],[new BAB.Vector3(0,0,0), new BAB.Vector3(0,0.1,0)]], updatable:true }, scene);
 tether.color = c3(T.accent); tether.isPickable = false; tether.alwaysSelectAsActiveMesh = true; tether.setEnabled(false); glow.addIncludedOnlyMesh(tether);
+if (GFX) { [sunRays, sunCore].concat(mist).forEach(function (m) { m.setEnabled(false); }); GFX.onQ = function () { computeLayout(); };
+  GFX.glows(TW.reduce(function (o, W, t) { var a = W + 0.54; return o.concat([[a, PAGY + Y0 + t * PT + BH, -a, 0.46], [-a, PAGY + Y0 + t * PT + BH, -a, 0.46]]); }, []).concat([[0, PAGY + Y0 + 4 * PT + BH + 1.98, 0, 0.6]], doors.filter(function (d) { return d.lamp; }).map(function (d) { return [d.lamp[0], d.lamp[1], d.lamp[2], 0.17]; }))); }
 var shadow = BAB.MeshBuilder.CreatePlane('shadow', { width:1, height:1 }, scene), shMat = new BAB.StandardMaterial('shm', scene), shTex = new BAB.DynamicTexture('sht', { width:512, height:320 }, scene, true);
 (function () { var c = shTex.getContext(); c.clearRect(0,0,512,320); for (var k = 0; k < 22; k++) { var p = 8 + k * 5; c.fillStyle = 'rgba(8,20,14,0.032)'; c.beginPath(); c.roundRect ? c.roundRect(p, p, 512 - 2 * p, 320 - 2 * p, 24) : c.rect(p, p, 512 - 2 * p, 320 - 2 * p); c.fill(); } shTex.hasAlpha = true; shTex.update(true); })();
 shMat.diffuseTexture = shTex; shMat.useAlphaFromDiffuseTexture = true; shMat.disableLighting = true; shMat.diffuseColor = new BAB.Color3(0,0,0); shMat.specularColor = new BAB.Color3(0,0,0); shMat.emissiveColor = new BAB.Color3(0,0,0); shMat.backFaceCulling = false;
@@ -690,6 +676,21 @@ skyl.particleTexture = skyTex; skyl.emitter = new BAB.Vector3(0, -3.6, 0); skyl.
 skyl.color1 = new BAB.Color4(1, 1, 1, 1); skyl.color2 = new BAB.Color4(1, 0.9, 0.8, 1); skyl.colorDead = new BAB.Color4(1, 0.8, 0.5, 0);
 skyl.minSize = 0.35; skyl.maxSize = 0.7; skyl.minLifeTime = 9; skyl.maxLifeTime = 14; skyl.emitRate = 0; skyl.direction1 = new BAB.Vector3(-0.15, 1, -0.1); skyl.direction2 = new BAB.Vector3(0.15, 1, 0.1);
 skyl.minEmitPower = 0.5; skyl.maxEmitPower = 1.0; skyl.blendMode = BAB.ParticleSystem.BLENDMODE_STANDARD; skyl.start();
+/* sunset or night: the button in the corner decides, and the choice is remembered */
+var nightOn = 0, nightT = 0; try { nightOn = nightT = localStorage.getItem('nk-night') === '1' ? 1 : 0; } catch (e) {}
+function setNight(on, quiet){
+  nightOn = on ? 1 : 0; var b = $('dayb'); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Switch to sunset' : 'Switch to night'); b.title = on ? 'Switch to sunset' : 'Switch to night'; }
+  if (!quiet) try { localStorage.setItem('nk-night', on ? '1' : '0'); } catch (e) {}
+}
+/* the same petals and dust, at the size of a room */
+var petIn = null, motes = null;
+if (GFX) {
+  petIn = new BAB.ParticleSystem('petIn', 26, scene); petIn.particleTexture = petalTex; petIn.emitter = new BAB.Vector3(0, -50, 0); petIn.minEmitBox = new BAB.Vector3(-0.1, 0, -0.35); petIn.maxEmitBox = new BAB.Vector3(0.1, 0.12, 0.05);
+  petIn.color1 = new BAB.Color4(1, 0.86, 0.9, 0.95); petIn.color2 = new BAB.Color4(0.98, 0.72, 0.82, 0.95); petIn.colorDead = new BAB.Color4(1, 0.8, 0.86, 0); petIn.minSize = 0.012; petIn.maxSize = 0.02; petIn.minLifeTime = 4; petIn.maxLifeTime = 7; petIn.emitRate = 0; petIn.gravity = new BAB.Vector3(0, -0.012, 0);
+  petIn.direction1 = new BAB.Vector3(-0.09, -0.05, -0.05); petIn.direction2 = new BAB.Vector3(0.03, -0.09, 0.02); petIn.minEmitPower = 0.6; petIn.maxEmitPower = 1; petIn.maxInitialRotation = 6.28; petIn.minAngularSpeed = -1.4; petIn.maxAngularSpeed = 1.4; petIn.blendMode = BAB.ParticleSystem.BLENDMODE_STANDARD; petIn.start();
+  motes = new BAB.ParticleSystem('motes', 60, scene); motes.particleTexture = dotTex; motes.emitter = new BAB.Vector3(0, -50, 0); motes.minEmitBox = new BAB.Vector3(-0.5, 0.05, 0.05); motes.maxEmitBox = new BAB.Vector3(0.5, 0.65, 0.7);
+  motes.color1 = new BAB.Color4(1, 0.8, 0.5, 0.5); motes.color2 = new BAB.Color4(1, 0.7, 0.4, 0.35); motes.colorDead = new BAB.Color4(1, 0.7, 0.4, 0); motes.minSize = 0.003; motes.maxSize = 0.0065; motes.minLifeTime = 3; motes.maxLifeTime = 6; motes.emitRate = 0; motes.direction1 = new BAB.Vector3(-0.02, 0.01, -0.01); motes.direction2 = new BAB.Vector3(0.02, 0.03, 0.01); motes.minEmitPower = 0.4; motes.maxEmitPower = 1; motes.blendMode = BAB.ParticleSystem.BLENDMODE_ADD; motes.start();
+}
 var SEASONS = [
   { n:'Spring', tex:null, c1:[1, 0.88, 0.92], c2:[0.98, 0.72, 0.82], sz:1, pw:1, rate:1 },
   { n:'Autumn', tex:mapleTex, c1:[0.9, 0.42, 0.14], c2:[0.86, 0.2, 0.12], sz:1.25, pw:1.1, rate:1 },
@@ -699,7 +700,7 @@ function setSeason(k){
   seasonI = k % SEASONS.length; SEA = SEASONS[seasonI]; petals.particleTexture = SEA.tex || petalTex;
   petals.color1 = new BAB.Color4(SEA.c1[0], SEA.c1[1], SEA.c1[2], 0.95); petals.color2 = new BAB.Color4(SEA.c2[0], SEA.c2[1], SEA.c2[2], 0.95); petals.colorDead = new BAB.Color4(SEA.c2[0], SEA.c2[1], SEA.c2[2], 0);
   petals.minEmitPower = 0.7 * SEA.pw; petals.maxEmitPower = 1.5 * SEA.pw;
-  document.documentElement.setAttribute('data-season', SEA.n.toLowerCase()); var sb = $('seab'); if (sb) sb.textContent = SEA.n;
+  document.documentElement.setAttribute('data-season', SEA.n.toLowerCase()); var sb = $('seab'); if (sb) sb.textContent = SEA.n; if (GFX) GFX.season(SEA.n.toLowerCase());
 }
 /* sound: all synthesised, off until the visitor turns it on */
 var AC = null, sndOn = false, sMaster = null, sWind = null, sNoise = null, sLast = 0;
@@ -746,7 +747,7 @@ function fireBurst(){
 }
 
 /* ---------- images + canvas drawing ---------- */
-var IMG = {}, SERIF = '"Kode Mono", ui-monospace, monospace', SANS = '"Kode Mono", ui-monospace, monospace', MONO = '"Kode Mono", ui-monospace, monospace'; buildPieceMats();
+var IMG = {}, SERIF = '"Kode Mono", ui-monospace, monospace', SANS = '"Kode Mono", ui-monospace, monospace', MONO = '"Kode Mono", ui-monospace, monospace';
 var L = { mobile:false, W:1200, H:750, K:1.5 };
 function rr(c, x, y, w, h, r){
   c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
@@ -1077,7 +1078,7 @@ function hookCtx(c){
 function typeDraw(i, budget){ twB = budget; twClip = false; drawPanel(i); twB = Infinity; return twClip; }
 function startType(i){ twIdx = i; twStart = performance.now(); twLast = 0; typeDraw(i, 0); }
 function stepType(now){
-  if (twIdx < 0 || now - twLast < 45) return; twLast = now;
+  if (twIdx < 0 || now - twLast < 70) return; twLast = now;
   var b = (now - twStart - 60) / 1000 * 520; if (b < 0) b = 0;
   if (!typeDraw(twIdx, b)) twIdx = -1;
 }
@@ -1087,22 +1088,22 @@ function drawPanel(i){
   var top = cardBase(c, i); DRAW[STEPS[i].type](c, STEPS[i], i, top);
   panelTex[i].update(true);
 }
-function buildTextures(){
-  panelTex.forEach(function (t) { if (t) t.dispose(); });
-  for (var i = 0; i < N; i++) {
-    if (i === 0) continue;
-    var dt = new BAB.DynamicTexture('pt' + i, { width:Math.round(L.W * L.K), height:Math.round(L.H * L.K) }, scene, true, BAB.Texture.TRILINEAR_SAMPLINGMODE);
-    dt.hasAlpha = true; dt.anisotropicFilteringLevel = 8; panelTex[i] = dt; panelCtx[i] = dt.getContext();
-    PM[i].emissiveTexture = dt; PM[i].opacityTexture = dt; PM[i].diffuseTexture = null;
-    drawPanel(i);
-  }
+function buildTexture(i){
+  if (i === 0) return; if (panelTex[i]) panelTex[i].dispose();
+  var dt = new BAB.DynamicTexture('pt' + i, { width:Math.round(L.W * L.K), height:Math.round(L.H * L.K) }, scene, true, BAB.Texture.TRILINEAR_SAMPLINGMODE);
+  dt.hasAlpha = true; dt.anisotropicFilteringLevel = 8; panelTex[i] = dt; panelCtx[i] = dt.getContext();
+  PM[i].emissiveTexture = dt; PM[i].opacityTexture = dt; PM[i].diffuseTexture = null;
+  drawPanel(i);
 }
+function buildTextures(){ for (var i = 0; i < N; i++) buildTexture(i); }
+/* room pictures load after the start page is up. Each one repaints only the cards that show it */
 function loadImages(){
-  return Promise.all(Object.keys(IMG_SRC).map(function (k) {
-    return new Promise(function (res) { var im = new Image(); im.onload = im.onerror = function () { IMG[k] = im; res(); }; im.src = IMG_SRC[k]; });
-  }));
+  Object.keys(IMG_SRC).forEach(function (k) {
+    if (/^cut[bf]$/.test(k)) return; var im = new Image(); im.decoding = 'async';
+    im.onload = function () { IMG[k] = im; var q = '"' + k + '"'; STEPS.forEach(function (st, i) { if (JSON.stringify(st).indexOf(q) >= 0 && twIdx !== i) drawPanel(i); }); }; im.onerror = function () { IMG[k] = im; }; im.src = IMG_SRC[k];
+  });
 }
-var tickN = 0;
+var vigOn = 0, tickN = 0, WAKE = 0, wakeDone = null, READY = false;
 
 /* ---------- layout: where the drum sits and where a pulled-out piece lands ---------- */
 var LY = { drumX:0, drumY:0, drumS:1, hx:0, hy:0, hs:1, fx:0, fy:0, fw:1, fh:1 };
@@ -1111,7 +1112,7 @@ function computeLayout(){
   var asp = window.innerWidth / Math.max(1, window.innerHeight), mobile = asp < 0.9;
   var chg = (mobile !== L.mobile) || !panelTex.length;
   L.mobile = mobile; L.W = mobile ? 440 : 1100; L.H = mobile ? 680 : 640; L.K = mobile ? 2 : 1.5;
-  try { engine.setHardwareScalingLevel(1 / Math.min(window.devicePixelRatio || 1, mobile ? 2 : 2.5)); } catch (e) {}
+  try { engine.setHardwareScalingLevel(1 / Math.min(window.devicePixelRatio || 1, mobile ? 2 : 2.5, GFX ? GFX.dpr() : 9)); } catch (e) {}
   var dp = CAMZ + PANEL_Z, f = frustum(dp), fd = frustum(CAMZ);
   if (!mobile) {
     var pw = Math.min(f.vw * 0.62, f.vh * 0.74 * (L.W / L.H)); LY.fw = pw; LY.fh = pw * L.H / L.W;
@@ -1166,7 +1167,7 @@ var FIG = new BAB.TransformNode('fig', scene), figL = [], FZ = -5, FLAY = 9;
       mt.disableLighting = true; mt.diffuseColor = new BAB.Color3(0, 0, 0); mt.specularColor = new BAB.Color3(0, 0, 0); mt.emissiveColor = new BAB.Color3(0, 0, 0);
       mt.emissiveTexture = tex; mt.opacityTexture = tex; mt.backFaceCulling = false;
       mt.imageProcessingConfiguration = plainIP; m.applyFog = false;
-      m.material = mt; m.parent = FIG; m.isPickable = false; m.renderingGroupId = 1;
+      m.material = mt; m.parent = FIG; m.isPickable = false; m.renderingGroupId = 1; if (GFX) GFX.ui(m);
       m.metadata = { d: kk ? 0 : (i + 1) / (FLAY - 1) }; figL.push(m);
     }
   });
@@ -1212,7 +1213,7 @@ scene.onBeforeRenderObservable.add(function () {
   drum.position.set(DRUM.x, DRUM.y, 0); drum.scaling.setAll(DRUM.s);
   phase += dt / 1000 * (1 + Math.min(4, vel * 5) * fx); var tt = reduce ? 0 : phase;
   /* assembly: platform first, tiers drop in with a spring-like overshoot, finial last */
-  applyBuild(iu, gate === 3 ? -1 : 1);
+  applyBuild(WAKE > 0 ? 1 : iu, gate === 3 ? -1 : 1); if (GFX && WAKE > 0) GFX.stage(WAKE - 1); if (WAKE > 0 && --WAKE === 0) { drum.setEnabled(gate !== 0); if (wakeDone) wakeDone(); }
   if (iu >= 0.9 && !finBoom && gate === 1) { finBoom = true; try { assembleBoom(); } catch (e) {} }
   for (var lk = 0; lk < lanterns.length; lk++) lanterns[lk].rotation.z = reduce ? 0 : Math.sin(tt * 1.3 + lk * 1.7) * 0.13;
   var bl = Math.hypot(cam.position.x, cam.position.z) || 1, bx = -cam.position.x / bl, bz = -cam.position.z / bl, px2 = bz, pz2 = -bx;
@@ -1248,7 +1249,13 @@ scene.onBeforeRenderObservable.add(function () {
     if (i === N - 1) { rods[0].visibility = pn.visibility; rods[1].visibility = pn.visibility; }
     if (i === best) bestH = { x:h.x, y:h.y, z:h.z, yaw:yaw, e:e, f:f, hw:hw, hh:hh };
   }
+  if (GFX) { var rmI = best > 0 && fMax > 0.6 && ZOOM > 0.6 ? doors[best].room : null, vg = rmI ? 1 : 0;
+    petIn.emitRate = rmI ? 5 * (reduce ? 0 : 1) : 0; motes.emitRate = rmI ? 14 * (reduce ? 0 : 1) : 0; if (rmI) { petIn.particleTexture = SEA.tex || petalTex; petIn.emitter.set(rmI.x + (rmI.id % 2 ? 1 : -1) * (rmI.w / 2 - 0.12), rmI.y + 0.45, rmI.z + 0.66); motes.emitter.set(rmI.x, rmI.y, rmI.z); motes.minEmitBox.x = -rmI.w / 2 + 0.05; motes.maxEmitBox.x = rmI.w / 2 - 0.05; }
+    if (vg !== vigOn) { vigOn = vg; document.documentElement.classList.toggle('inroom', !!vg); } }
+  if (GFX) for (var fr = 0; fr < 5; fr++) { var fg = best > 0 && doors[best].t === fr ? fMax * seg(ZOOM, 0.55, 0.9) : 0, fm = frontRail[fr], fv = fm.nkF || 0; if (Math.abs(fg - fv) > 0.0005) { fv += (fg - fv) * (reduce ? 1 : Math.min(1, dt * 5)); fm.nkF = fv; fm.scaling.y = 1 - 0.94 * fv; fm.position.y = 0.033 * fv; } }
+  if (GFX) GFX.cover(best > 0 && fMax > 0.9 ? panels[best] : null);
   shadow.setEnabled(false); tether.setEnabled(false);
+  for (var it = 0; it < 5; it++) { var anyO = WAKE > 0; for (var io = 0; io < TIER_DOORS[it].length; io++) if (DS[TIER_DOORS[it][io]].o > 0.004) anyO = true; showInside(it, anyO ? (WAKE > 0 || CAMD < 9 ? 1 : 2) : 0); }
   stepType(now);
   /* the camera travels: it swings around the still pagoda between doors and settles square-on in front of each room */
   var asp2 = engine.getRenderWidth() / engine.getRenderHeight(), th = Math.tan(FOV / 2), kk = LY.fwF * (L.mobile ? 1 : 0.8) * 2 * th * asp2;
@@ -1272,7 +1279,7 @@ scene.onBeforeRenderObservable.add(function () {
   var sway = Math.max(-0.22, Math.min(0.22, (G.x - A.x) * 0.08)) * (reduce ? 0 : 1);
   var tx = A.x + (G.x - A.x) * e, ty = A.y + (G.y - A.y) * e, tz = A.z + (G.z - A.z) * e;
   var cdd = A.d + (G.d - A.d) * e + bump * sw, az = A.az + (G.az - A.az) * e + sway * sw, el = A.el + (G.el - A.el) * e;
-  var TZ = -(keyFor(0).d + 0.8); TOR.position.z = TZ; TOR.setEnabled(gate === 1 || gate === 3); TOR.scaling.x = L.mobile ? 0.45 : 1;
+  var TZ = -(keyFor(0).d + 0.8); TOR.position.z = TZ; TOR.setEnabled(gate === 1 || gate === 3 || WAKE > 0); if (GFX) GFX.showPath(gate === 1 || gate === 3 || WAKE > 0); TOR.scaling.x = L.mobile ? 0.45 : 1;
   var wp = 0, wb = 0; /* wp: how far along the path, wb: 1 = walking on the path, 0 = home view */
   if (gate === 1) { wp = ease(seg(introT, 0.0, 0.84)); wb = 1 - ease(seg(introT, 0.8, 0.98)); }
   else if (gate === 3) { wp = ease(seg(introT, 0.0, 0.8)); wb = 1 - ease(seg(introT, 0.8, 0.98)); } /* stay low until past the gate, so the camera passes under the tie beam */ /* while it builds, step back so the whole pagoda, base to finial, is in view */
@@ -1290,23 +1297,25 @@ scene.onBeforeRenderObservable.add(function () {
   }
   cam.position.set(cpx, cpy, cpz); cam.setTarget(new V3(tx, ty, tz));
   cam.fov = FOV + 0.04 * sw * fx + 0.1 * wb;
-  /* day turns to night as the visitor goes deeper */
-  var dp = gate < 2 ? 0 : Math.max(0, Math.min(1, sp / (N - 1))), SK = [[0, [255, 170, 150, 0.26], [255, 214, 150, 0.16]], [0.3, [255, 220, 190, 0], [255, 230, 190, 0]], [0.66, [110, 60, 120, 0.4], [240, 120, 60, 0.36]], [1, [8, 12, 40, 0.84], [24, 34, 84, 0.72]]], si = 0;
+  /* sunset or night, chosen with the button. nightT glides to the choice in about two seconds */
+  if (nightT !== nightOn) nightT = reduce ? nightOn : nightOn > nightT ? Math.min(1, nightT + dt / 2000) : Math.max(0, nightT - dt / 2000);
+  var dp = 0.62 + 0.38 * ease(nightT), SK = [[0, [255, 170, 150, 0.26], [255, 214, 150, 0.16]], [0.3, [255, 220, 190, 0], [255, 230, 190, 0]], [0.66, [110, 60, 120, 0.4], [240, 120, 60, 0.36]], [1, [8, 12, 40, 0.84], [24, 34, 84, 0.72]]], si = 0;
   while (si < SK.length - 2 && dp > SK[si + 1][0]) si++;
   var su = (dp - SK[si][0]) / (SK[si + 1][0] - SK[si][0]), mixc = function (a, b) { return 'rgba(' + Math.round(a[0] + (b[0] - a[0]) * su) + ',' + Math.round(a[1] + (b[1] - a[1]) * su) + ',' + Math.round(a[2] + (b[2] - a[2]) * su) + ',' + (a[3] + (b[3] - a[3]) * su).toFixed(2) + ')'; };
   var skk = mixc(SK[si][1], SK[si + 1][1]) + mixc(SK[si][2], SK[si + 1][2]);
   if (skk !== skyKey) { skyKey = skk; skyEl.style.background = 'linear-gradient(to bottom,' + mixc(SK[si][1], SK[si + 1][1]) + ',' + mixc(SK[si][2], SK[si + 1][2]) + ')'; }
-  var ngt = Math.max(0, Math.min(1, (dp - 0.62) / 0.38)); if (Math.abs(ngt - ngtPrev) > 0.01) { ngtPrev = ngt; if (starsEl) starsEl.style.opacity = Math.max(ngt, 0).toFixed(2);
-    hemi.intensity = 0.55 - 0.3 * ngt; sun.intensity = 0.95 - 0.7 * ngt; hemi.diffuse.set(1 - 0.35 * ngt, 1 - 0.22 * ngt, 1);
+  var ngt = Math.max(0, Math.min(1, (dp - 0.62) / 0.38)); if (GFX) GFX.frame({ dt:dt, time:tt, night:ngt, building:gate === 1 || gate === 3 || WAKE > 0, covered:gate === 0 && CL.open <= 0 && WAKE === 0, lit:gate === 0 ? 0 : seg(introT, 0.88, 1), water:ZOOM < 0.7 || cu < 1, close:ZOOM > 0.7, focus:ZOOM > 0.7 ? CAMD : (gate === 2 ? CAMD - 2 : 14), lampY:gyy, door:best > 0 && bestH ? { x:bestH.x, y:bestH.y, z:bestH.z, open:Math.max(0, Math.min(1, fMax)), lamp:doors[best].lamp, room:doors[best].room } : null });
+  if (Math.abs(ngt - ngtPrev) > 0.01) { ngtPrev = ngt; if (starsEl) starsEl.style.opacity = Math.max(ngt, 0).toFixed(2);
+    if (!GFX) { hemi.intensity = 0.55 - 0.3 * ngt; sun.intensity = 0.95 - 0.7 * ngt; hemi.diffuse.set(1 - 0.35 * ngt, 1 - 0.22 * ngt, 1); }
     var sc0 = c3(T.core); sunMat.emissiveColor.set(sc0.r + (0.96 - sc0.r) * ngt, sc0.g + (0.93 - sc0.g) * ngt, sc0.b + (0.82 - sc0.b) * ngt); sunRays.material.alpha = 0.3 * (1 - 0.85 * ngt);
-    MR.lant.emissiveColor = c3(REF.lant).scale(0.55 + 0.9 * ngt);
-    scene.fogColor = BAB.Color3.Lerp(c3('#E6D7B8'), c3('#1A2340'), ngt); document.documentElement.style.setProperty('--ngt', ngt.toFixed(2)); }
+    if (!GFX) { MR.lant.emissiveColor = c3(REF.lant).scale(0.55 + 0.9 * ngt); scene.fogColor = BAB.Color3.Lerp(c3('#E6D7B8'), c3('#1A2340'), ngt); }
+    document.documentElement.style.setProperty('--ngt', ngt.toFixed(2)); }
   glow.intensity = 0.16 + 0.42 * ngt;
   waterTex.vOffset = tt * 0.012; waterTex.uOffset = Math.sin(tt * 0.2) * 0.02;
   for (var kq = 0; kq < koi.length; kq++) { var kk2 = koi[kq], ka2 = kk2.metadata.ph + tt * kk2.metadata.sp; kk2.position.set(Math.sin(ka2) * kk2.metadata.r, PONDY + 0.03, -Math.cos(ka2) * kk2.metadata.r); kk2.rotation.y = -ka2 + (kk2.metadata.sp > 0 ? Math.PI : 0) + Math.sin(tt * 3 + kq) * 0.15; }
   var gp = helix(Math.max(HX0, Math.min(HX1, gyy - PAGY - 0.2))); guide.position.set(gp.x, gp.y, gp.z); guide.setEnabled(false);
   skyl.emitRate = FIN ? (L.mobile ? 5 : 9) * fx : 0;
-  stars.emitRate = (L.mobile ? 6 : 14) * fx; var spd = $('speed'); if (spd) spd.style.opacity = reduce ? 0 : Math.min(0.3, vel * 0.6).toFixed(2); var pk = Math.max(0.15, Math.min(1.2, CAMD / 14)); petals.emitter.set(cam.position.x, cam.position.y + 9 * pk + 1.5, cam.position.z + 3 * pk); petals.minEmitBox.set(-9 * pk, 0, -4 * pk); petals.maxEmitBox.set(9 * pk, 0, 6 * pk); petals.minSize = 0.16 * pk * SEA.sz; petals.maxSize = 0.36 * pk * SEA.sz; petals.emitRate = (L.mobile ? 3.5 : 7) * fx * SEA.rate; dust.emitRate = 24 * fx; emitMesh.position.set(DRUM.x, DRUM.y - 3.6 * DRUM.s, 0); emitMesh.scaling.setAll(DRUM.s * 0.9);
+  stars.emitRate = ZOOM > 0.7 ? 0 : (L.mobile ? 6 : 14) * fx; /* no sparkles inside a room: up close they look like smudges */ var spd = $('speed'); if (spd) spd.style.opacity = reduce ? 0 : Math.min(0.3, vel * 0.6).toFixed(2); var pk = Math.max(0.15, Math.min(1.2, CAMD / 14)); petals.emitter.set(cam.position.x, cam.position.y + 9 * pk + 1.5, cam.position.z + 3 * pk); petals.minEmitBox.set(-9 * pk, 0, -4 * pk); petals.maxEmitBox.set(9 * pk, 0, 6 * pk); petals.minSize = 0.16 * pk * SEA.sz; petals.maxSize = 0.36 * pk * SEA.sz; petals.emitRate = vigOn ? 0 : (L.mobile ? 3.5 : 7) * fx * SEA.rate; dust.emitRate = vigOn ? 0 : 24 * fx /* rooms have their own small petals and dust: the garden ones look like smudges up close */; emitMesh.position.set(DRUM.x, DRUM.y - 3.6 * DRUM.s, 0); emitMesh.scaling.setAll(DRUM.s * 0.9);
   if (shockT < 1) { shockT = Math.min(1, shockT + dt / 1300); var se = 1 - Math.pow(1 - shockT, 3); shock.setEnabled(true); shock.position.set(DRUM.x, DRUM.y, 0); shock.scaling.setAll(DRUM.s * (0.6 + se * 3.2)); shock.visibility = Math.pow(1 - shockT, 1.5) * 0.4 * fx; } else shock.setEnabled(false);
   MR.flame.emissiveColor = c3(T.sand).scale(0.8 + 0.2 * Math.sin(now / 180));
   var cur = cu >= 1 ? cgoal : last; if (cur !== last) onStep(cur);
@@ -1340,7 +1349,7 @@ STEPS.forEach(function (s, i) {
   actEl.appendChild(g); groups.push(g);
 });
 function unlock(){
-  if (gate !== 0) return; gate = 1; introGoal = pendingGo || 1; pendingGo = 0; drum.setEnabled(true); introT = reduce ? 1 : 0; asmAt = performance.now(); document.documentElement.classList.add('opened');
+  if (gate !== 0) return; if (!READY) { BOOT.wait(pendingGo); return; } gate = 1; introGoal = pendingGo || 1; pendingGo = 0; drum.setEnabled(true); introT = reduce ? 1 : 0; asmAt = performance.now(); document.documentElement.classList.add('opened');
   if (reduce) finishOpen();
 }
 function finishOpen(){ gate = 2; document.documentElement.style.overflow = ''; go(introGoal); } /* the door of the first room opens straight after the walk */
@@ -1409,19 +1418,19 @@ function go(i){
 })();
 document.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-step')); }); });
 $('brand').addEventListener('click', function (e) { e.preventDefault(); if (gate === 2) relock(); else if (gate === 0) { var u = $('unlock'); u.classList.remove('nudge'); void u.offsetWidth; u.classList.add('nudge'); } });
-var SPR = 'outElastic(1, .55)';
-function stamp(sel, from, to, rot0, rot1){ try { if (!reduce && window.anime && anime.animate) anime.animate(sel, { scale:[from, to], rotate:[rot0, rot1], opacity:[0, 1], duration:760, ease:SPR }); } catch (e) {} }
+var SPR = 'cubic-bezier(.34,1.56,.64,1)';
+function stamp(sel, from, to, rot0, rot1){ try { var n = typeof sel === 'string' ? document.querySelector(sel) : sel; if (!reduce && n && n.animate) n.animate([{ transform:'rotate(' + rot0 + 'deg) scale(' + from + ')', opacity:0 }, { transform:'rotate(' + rot1 + 'deg) scale(' + to + ')', opacity:1 }], { duration:620, easing:SPR }); } catch (e) {} }
 (function () { var hn = document.querySelector('.hero .hn'); if (hn) { var sl = document.createElement('span'); sl.className = 'seal'; sl.setAttribute('aria-hidden', 'true'); sl.textContent = '\u96F2'; hn.appendChild(sl); window.__seal = sl; } })();
 function markDot(i){ [].forEach.call(dotsEl.children, function (b, k) { b.classList.toggle('on', k === i); }); }
 function onStep(i){
   if (last !== -1) { try { fireBurst(); } catch (e) {} stamp('.brand i', 1.35, 1, -14, -4); }
   if (i === 0 && window.__seal) stamp(window.__seal, 2.2, 1, -25, 7);
-  try { if (!reduce && window.anime && anime.animate) { var dd = dotsEl.children[i]; if (dd) anime.animate(dd, { scale:[1.7, 1], duration:520, ease:SPR }); } } catch (e) {}
+  try { var dd = dotsEl.children[i]; if (!reduce && dd && dd.animate) dd.animate([{ transform:'scale(1.7)' }, { transform:'scale(1)' }], { duration:480, easing:SPR }); } catch (e) {}
   last = i;
   [].forEach.call(dotsEl.children, function (b, k) { b.classList.toggle('on', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   $('hudl').textContent = pad2(i + 1) + ' / ' + N + ' · ' + STEPS[i].short;
   groups.forEach(function (g, k) { g.classList.toggle('on', k === i); });
-  try { if (!reduce && window.anime && anime.animate) anime.animate(groups[i].children, { opacity:[0, 1], translateY:[10, 0], delay:anime.stagger(70), duration:420, ease:'outQuart' }); } catch (e) {}
+  try { if (!reduce) [].forEach.call(groups[i].children, function (n, k) { if (n.animate) n.animate([{ opacity:0, transform:'translateY(10px)' }, { opacity:1, transform:'none' }], { duration:420, delay:k * 70, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards' }); }); } catch (e) {}
 }
 var proj = { x:0, y:0 }, projKey = '';
 function placeActions(){
@@ -1460,6 +1469,7 @@ canvas.addEventListener('pointerup', function () {
 /* ---------- start ---------- */
 $('sndb').addEventListener('click', function () { sndSet(!sndOn); });
 $('seab').addEventListener('click', function () { setSeason(seasonI + 1); });
+$('dayb').addEventListener('click', function () { setNight(!nightOn); }); setNight(nightOn, true);
 setSeason(0);
 (function () {
   var lx = 0, ly = 0, touchAxis = 0;
@@ -1475,7 +1485,7 @@ setSeason(0);
   ['pointerup', 'pointercancel'].forEach(function (ev) { window.addEventListener(ev, function () { orbDrag = false; }); });
 })();
 function setSpacer(){ $('spacer').style.height = (N * window.innerHeight) + 'px'; }
-setSpacer(); computeLayout();
+setSpacer(); computeLayout(); if (GFX) GFX.start();
 var rsz = 0;
 window.addEventListener('resize', function () {
   clearTimeout(rsz); rsz = setTimeout(function () {
@@ -1487,14 +1497,26 @@ try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', reth
 try { new MutationObserver(retheme).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] }); } catch (e) {}
 
 var fontP = (document.fonts && document.fonts.load) ? Promise.all(['600 40px "Kode Mono"','400 20px "Kode Mono"','500 14px "Kode Mono"'].map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();
-Promise.all([loadImages(), Promise.race([fontP, new Promise(function (r) { setTimeout(r, 1500); })])]).then(function () {
-  buildTextures(); readScroll(); sp = target; onStep(Math.round(sp));
+/* The start page is already on screen (engine/boot.js drew it). Everything below happens behind it, in small steps so the page never freezes. */
+function pause(){ return new Promise(function (r) { var c = new MessageChannel(); c.port1.onmessage = function () { c.port1.close(); r(); }; c.port2.postMessage(0); }); } /* lets the browser breathe, and is not slowed down in a background tab */
+function mark(n){ try { performance.mark('nk-' + n); } catch (e) {} }
+mark('scene');
+Promise.race([fontP, new Promise(function (r) { setTimeout(r, 900); })]).then(function () {
+  readScroll(); sp = target; onStep(Math.round(sp));
+  var q = Promise.resolve(); STEPS.forEach(function (st, i) { q = q.then(function () { paintDoor(i); return pause(); }).then(function () { buildTexture(i); return pause(); }); }); return q;
+}).then(function () {
+  mark('cards'); var n = 0; return new Promise(function (res) { (function look(){ if (n++ > 200 || figL.every(function (m) { return m.material.emissiveTexture.isReady(); })) res(); else setTimeout(look, 25); })(); });
+}).then(function () {
   engine.runRenderLoop(function () { scene.render(); });
-  setTimeout(function () { $('veil').classList.add('gone'); }, 120);
+  setTimeout(function () { $('veil').classList.add('gone'); loadImages(); }, 60);
+  mark('clouds'); drum.setEnabled(true); return GFX ? GFX.warm([drum, TOR].concat(tiers)) : null;
+}).then(function () { mark('compiled'); return new Promise(function (res) { wakeDone = res; WAKE = GFX ? 18 : 1; setTimeout(res, 6000); }); /* draw the world once behind the clouds */
+}).then(function () {
+  READY = true; mark('ready'); document.documentElement.setAttribute('data-3d', '1');
   try { var cg = sessionStorage.getItem('nk-cms-goto'), ca = sessionStorage.getItem('nk-cms-admin'); sessionStorage.removeItem('nk-cms-goto'); sessionStorage.removeItem('nk-cms-admin'); sessionStorage.removeItem('nk-cms-open');
     if (ca) setTimeout(function () { window.__nk.snap(); cmsOpen(1); cmsSiteChanged = false; cmsDirty(false); }, 250);
     else if (cg != null) setTimeout(function () { window.__nk.snap(); var gi = Math.max(0, Math.min(N - 1, +cg)); if (gi > 0) go(gi); }, 250); } catch (er) {}
-  document.documentElement.setAttribute('data-ready', '1');
+  if (BOOT.want != null && gate === 0) { if (BOOT.btn) BOOT.btn.click(); else if (BOOT.want > 0) go(BOOT.want); else unlock(); } BOOT.done();
   if (!reduce) setInterval(function () {
     tickN++; var i = Math.round(sp), s = STEPS[i]; if (s.frames && s.frames.length > 1 && document.visibilityState === 'visible') drawPanel(i);
   }, 1800);
@@ -1915,5 +1937,5 @@ function kjCheck(strokes){ /* returns {ok, score, best} */
   window.addEventListener('resize', function () { if (!ov.hidden) size(); });
   window.__kj = { open:open, check:function () { return kjCheck(strokes.map(function (s) { return s.slice(); })); }, strokes:function () { return strokes; } };
 })();
-window.__nk = { tex:function (i) { return panelTex[i].getContext().canvas.toDataURL('image/png'); }, snap:function () { if (gate < 2) { gate = 2; drum.setEnabled(true); introT = 1; document.documentElement.classList.add('opened'); document.documentElement.style.overflow = ''; } readScroll(); sp = target; }, full:function () { twIdx = -1; for (var i = 1; i < N; i++) drawPanel(i); }, unlock:unlock, intro:function (u) { ASM = 1e9; gate = 1; drum.setEnabled(true); asmAt = performance.now() - u * 1e9; }, gate:function () { return gate; }, steps:N, dbg:function () { return { LY:LY, sp:sp, doors:doors.map(function (d) { return d.open; }) }; }, scene:scene };
+window.__nk = { tex:function (i) { return panelTex[i].getContext().canvas.toDataURL('image/png'); }, snap:function () { if (gate < 2) { gate = 2; drum.setEnabled(true); introT = 1; document.documentElement.classList.add('opened'); document.documentElement.style.overflow = ''; } readScroll(); sp = target; }, full:function () { twIdx = -1; for (var i = 1; i < N; i++) drawPanel(i); }, unlock:unlock, intro:function (u) { ASM = 1e9; gate = 1; drum.setEnabled(true); asmAt = performance.now() - u * 1e9; }, gate:function () { return gate; }, steps:N, dbg:function () { return { LY:LY, sp:sp, doors:doors.map(function (d) { return d.open; }) }; }, scene:scene, gfx:GFX };
 })();

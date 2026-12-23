@@ -47,6 +47,7 @@ terraform/.terraform/
 
 # made by scripts/content-to-js.mjs on every build
 /public/pagoda/content.js
+/public/pagoda/dist/
 /public/pagoda/img/c-*
 
 # made by terraform when it packs the lambda

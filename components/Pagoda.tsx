@@ -1,51 +1,32 @@
-"use client";
-
-import { useEffect } from "react";
+import fs from "node:fs";
 
 import { PAGODA_MARKUP } from "./pagoda-markup";
 
-// Loaded one after another, in this order. pagoda.js needs the other three first.
-// The two outside libraries carry a fingerprint (integrity): if jsDelivr ever served a changed file,
-// the browser refuses to run it.
-const SCRIPTS: { src: string; integrity?: string }[] = [
-  {
-    src: "https://cdn.jsdelivr.net/npm/babylonjs@7.54.3/babylon.js",
-    integrity: "sha384-yjct4TV18XTRofbdPj5DdXcLAxYIKrHlbpuVLtyk9tkIdmAIoCzAPJQ8GkAnG0d7",
-  },
-  {
-    src: "https://cdn.jsdelivr.net/npm/animejs@4.0.2/lib/anime.umd.min.js",
-    integrity: "sha384-UWVZz/cb/AFYOBgPI/ZQT0/UptEMus9oo/nfqWqOfGTpnP/P9N/KrN/5l77vw/BS",
-  },
-  { src: "/pagoda/content.js" },
-  { src: "/pagoda/pagoda.js" },
-];
+// This runs once, when the site is built. The finished HTML already holds the start page
+// (name, intro, photo, clouds), so visitors see it before any 3D has been downloaded.
+// The two script files start downloading straight away (preload) and run right after the first paint.
+type Files = { engine: string; app: string; boot: string };
+type Content = { steps?: { title?: string; body?: string }[] };
 
-function loadScript({ src, integrity }: { src: string; integrity?: string }) {
-  return new Promise<void>((resolve) => {
-    const el = document.createElement("script");
-    el.src = src;
-    if (integrity) {
-      el.integrity = integrity;
-      el.crossOrigin = "anonymous";
-    }
-    el.async = false;
-    el.onload = () => resolve();
-    // A failed load is not fatal: without the 3D library the page
-    // falls back to its plain readable version.
-    el.onerror = () => resolve();
-    document.body.appendChild(el);
-  });
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+function startPage() {
+  const files: Files = JSON.parse(fs.readFileSync("public/pagoda/dist/files.json", "utf8"));
+  const content: Content = fs.existsSync("content/content.json") ? JSON.parse(fs.readFileSync("content/content.json", "utf8")) : {};
+  const hero = content.steps?.[0];
+  const words = (hero?.title || "Nigel Kok Jia Wei").split(" ");
+  const name = `${esc(words.slice(0, 2).join(" "))}<span>${esc(words.slice(2).join(" "))}</span>`;
+  const veil =
+    '<div id="veil" aria-hidden="true"><canvas></canvas><canvas class="r"></canvas><img src="/pagoda/img/cutf.webp" alt="" fetchpriority="high"></div>';
+
+  const early = `<link rel="preload" as="script" href="${files.engine}"><link rel="preload" as="script" href="${files.app}">`;
+
+  return early.concat(PAGODA_MARKUP).replace('<div id="veil" aria-hidden="true"></div>', veil)
+    .replace('id="heron"></div>', `id="heron">${name}</div>`)
+    .replace('id="herob"></p>', `id="herob">${esc(hero?.body || "")}</p>`)
+    .concat(`<script>window.NKFILES=${JSON.stringify([files.engine, files.app])};${files.boot}</script>`);
 }
 
 export default function Pagoda() {
-  useEffect(() => {
-    const w = window as Window & { __nkBoot?: boolean };
-    if (w.__nkBoot) return; // React runs effects twice in dev mode
-    w.__nkBoot = true;
-    (async () => {
-      for (const s of SCRIPTS) await loadScript(s);
-    })();
-  }, []);
-
-  return <div id="nk-app" dangerouslySetInnerHTML={{ __html: PAGODA_MARKUP }} />;
+  return <div id="nk-app" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: startPage() }} />;
 }
